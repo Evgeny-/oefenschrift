@@ -202,6 +202,16 @@ const drawings: Record<string, React.ReactNode> = {
       />
     </>
   ),
+  class: (
+    <>
+      <circle cx="58" cy="78" r="20" fill="#fff" />
+      <path d="M22 160 a36 36 0 0 1 72 0 Z" fill="#fff" />
+      <circle cx="142" cy="78" r="20" fill={INK} />
+      <path d="M106 160 a36 36 0 0 1 72 0 Z" fill={INK} />
+      <circle cx="100" cy="110" r="22" fill="var(--li)" />
+      <path d="M58 206 a42 42 0 0 1 84 0 Z" fill="var(--li)" />
+    </>
+  ),
   mine: (
     <g transform="rotate(-6 100 112)">
       <rect x="36" y="34" width="128" height="160" rx="14" fill="#fff" />

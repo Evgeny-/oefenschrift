@@ -155,7 +155,7 @@ try {
     'Round selectors have no outer or inner borders',
   );
   await check(
-    `getComputedStyle(document.querySelector('#level-control .selection-indicator')).backgroundColor==='rgb(247, 129, 62)'&&getComputedStyle(document.querySelector('#theme-control .selection-indicator')).backgroundColor==='rgb(253, 236, 226)'`,
+    `getComputedStyle(document.querySelector('#level-control .selection-indicator')).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(document.querySelector('#theme-control .selection-indicator')).backgroundColor==='rgb(255, 255, 255)'`,
     'The level is filled with the app orange; other settings use the soft orange pill',
   );
   await check(

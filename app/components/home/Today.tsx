@@ -118,14 +118,14 @@ export function WordsToday({ words }: { words: { due: number; practised: number 
       </p>
       <div className="today-count">
         {words && words.due > 0 ? (
-          <>
+          <span className="today-due">
             <strong>{words.due}</strong>
             <span>
               {words.due === 1
                 ? t('woord om te herhalen', 'word to review')
                 : t('woorden om te herhalen', 'words to review')}
             </span>
-          </>
+          </span>
         ) : (
           <span>
             {words && words.practised > 0

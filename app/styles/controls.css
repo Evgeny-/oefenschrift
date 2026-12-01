@@ -47,7 +47,10 @@
   color: var(--ink);
 }
 .segments:not([data-positioned]) .segment[data-checked] {
-  background: var(--tab-selected);
+  background: var(--segment-selected);
+  box-shadow:
+    0 1px 2px rgb(20 22 26 / 0.14),
+    0 0 0 1px rgb(20 22 26 / 0.04);
   color: var(--ink);
 }
 .selection-indicator {
@@ -58,7 +61,10 @@
   bottom: 3px;
   border: 0;
   border-radius: 999px;
-  background: var(--tab-selected);
+  background: var(--segment-selected);
+  box-shadow:
+    0 1px 2px rgb(20 22 26 / 0.14),
+    0 0 0 1px rgb(20 22 26 / 0.04);
   pointer-events: none;
   opacity: 0;
   transition: none;

@@ -2,6 +2,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Menu } from '@base-ui/react/menu';
 import { useStudyContext } from '../StudyContext';
 import { Heading } from './ExerciseHeader';
+import { Tile } from './home/Tiles';
 import { Toggle } from './Controls';
 import { restore } from '../domain/study';
 import { MAX_PROFILES, NAME_LIMIT, profileSlot, type Profile } from '../domain/profiles';
@@ -320,25 +321,28 @@ export function Teachers() {
         )}
       />
       <div className="teacher-page">
-        <p>
-          {t(
-            'Elke leerling krijgt een eigen profiel met eigen voortgang en niveau. Je wisselt van leerling bovenaan het menu. Alles blijft in deze browser; namen gaan niet naar de server.',
-            'Each learner gets a profile with their own progress and level. Switch learners at the top of the menu. Everything stays in this browser; names never reach the server.',
-          )}
-        </p>
-        {/* Rendered once the registry is read: a switch drawn off and then turned on would
+        <section className="teacher-intro">
+          <Tile kind="class" />
+          <p>
+            {t(
+              'Elke leerling krijgt een eigen profiel met eigen voortgang en niveau. Je wisselt van leerling bovenaan het menu. Alles blijft in deze browser; namen gaan niet naar de server.',
+              'Each learner gets a profile with their own progress and level. Switch learners at the top of the menu. Everything stays in this browser; names never reach the server.',
+            )}
+          </p>
+          {/* Rendered once the registry is read: a switch drawn off and then turned on would
             play its animation on every visit. Until then its place is kept. */}
-        <div className="teacher-switch">
-          {profiles.loaded && (
-            <Toggle
-              label={t('Docentmodus', 'Teacher mode')}
-              checked={profiles.teacher}
-              onChange={(on) =>
-                report(on ? profiles.enable(t('Leerling 1', 'Learner 1')) : profiles.disable())
-              }
-            />
-          )}
-        </div>
+          <div className="teacher-switch">
+            {profiles.loaded && (
+              <Toggle
+                label={t('Docentmodus', 'Teacher mode')}
+                checked={profiles.teacher}
+                onChange={(on) =>
+                  report(on ? profiles.enable(t('Leerling 1', 'Learner 1')) : profiles.disable())
+                }
+              />
+            )}
+          </div>
+        </section>
         {problem && (
           <p className="storage-notice" role="alert">
             {t(
