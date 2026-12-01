@@ -21,7 +21,8 @@ import {
 } from '../../server/security';
 import { remaining } from '../../server/limits';
 import { pageSeo } from '../domain/seo';
-import { POSITION_COOKIE, readCookie } from '../domain/persistence';
+import { POSITION_COOKIE, START_COOKIE, readCookie } from '../domain/persistence';
+import { decodeStart } from '../domain/start';
 import { wordsPage } from '../../server/words';
 export function loader({ request, params }) {
   const url = new URL('/' + (params['*'] || ''), request.url),
@@ -85,6 +86,8 @@ export function loader({ request, params }) {
       initialState,
       renderedAt,
       words,
+      // The start page as the browser last computed it; its own progress decides once hydrated.
+      start: decodeStart(readCookie(cookie, START_COOKIE), catalogue, practiceSets),
       services: {
         ...serviceStatus(renderedAt, store),
         remaining: {

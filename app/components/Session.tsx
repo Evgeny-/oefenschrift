@@ -68,25 +68,27 @@ export function Session({ onComplete = undefined }: { onComplete?: () => void })
         timer={sessionTimer(a, setState)}
         showClock={a.mode === 'mock'}
         questionId={q.id}
-        tag={
-          a.mode === 'mock'
-            ? t('Proefexamen', 'Practice test')
-            : a.mode === 'check'
-              ? t('Niveaucheck', 'Level check')
-              : null
+        position={
+          <div className="session-position">
+            {(a.mode === 'mock' || a.mode === 'check') && (
+              <span className="session-tag">
+                {a.mode === 'mock'
+                  ? t('Proefexamen', 'Practice test')
+                  : t('Niveaucheck', 'Level check')}
+              </span>
+            )}
+            <span className="session-count">
+              {t('Vraag', 'Question')} {a.index + 1} {t('van', 'of')} {questions.length}
+            </span>
+            <Beads
+              count={questions.length}
+              index={a.index}
+              checked={checked}
+              label={t('Voortgang', 'Progress')}
+            />
+          </div>
         }
       />
-      <div className="session-position">
-        <span>
-          {t('Vraag', 'Question')} {a.index + 1} {t('van', 'of')} {questions.length}
-        </span>
-        <progress
-          className="session-progress"
-          value={a.index + (checked ? 1 : 0)}
-          max={questions.length}
-          aria-label={t('Voortgang', 'Progress')}
-        />
-      </div>
       <QuestionColumns
         questionKey={key}
         item={item}
@@ -115,6 +117,26 @@ export function Session({ onComplete = undefined }: { onComplete?: () => void })
   );
 }
 
+// One bead per question: the ones behind filled in the app colour, the current one ringed.
+// A long practice test draws them as a continuous row of short bars instead.
+function Beads({ count, index, checked, label }) {
+  const value = index + (checked ? 1 : 0);
+  return (
+    <div
+      className="beads"
+      data-many={count > 20 || undefined}
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={count}
+      aria-valuenow={value}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <i key={i} data-state={i < value ? 'done' : i === index ? 'current' : undefined} />
+      ))}
+    </div>
+  );
+}
 // A B1 reading text has paragraphs and subheadings: a short line without end punctuation is a heading.
 function Paragraphs({ text, quotes }) {
   const blocks = String(text).split(/\n\n+/);
@@ -165,7 +187,8 @@ export function QuestionColumns({
     next,
     enabled: shortcuts,
   });
-  const type = typeLabel(item.taskType, state.settings.lang);
+  const type = typeLabel(item.taskType, state.settings.lang),
+    letters = Object.keys(q.options);
   // Blueprint items carry the exam's situation line; the standard instruction follows it, as in the official player.
   // A B1 listening text opens with the narrator's introduction instead: the official booklet prints
   // the title and that introduction only, and the situation line would say the same thing twice.
@@ -253,8 +276,8 @@ export function QuestionColumns({
             ) : null}
           </>
         ) : (
+          // A text leads, since it is what the learner reads; its picture follows as support.
           <>
-            {pictures}
             <div className="sheet">
               {type && <span className="sheet-label">{type}</span>}
               <div
@@ -273,6 +296,7 @@ export function QuestionColumns({
                 )}
               </div>
             </div>
+            {pictures}
           </>
         )}
       </section>
@@ -343,15 +367,45 @@ export function QuestionColumns({
             </p>
           </div>
         )}
+      </section>
+      {/* The actions sit in a bar across the bottom of the exercise, kept in view while the
+          text scrolls, with the keyboard way to do the same at its left. */}
+      <div className="answer-bar">
+        {shortcuts && (
+          <p className="answer-bar-hint" aria-hidden="true">
+            {!mock && !checked ? (
+              <>
+                {t('Kies met', 'Choose with')} <kbd>{letters[0]}</kbd>–
+                <kbd>{letters[letters.length - 1]}</kbd> {t('en controleer met', 'and check with')}{' '}
+                <KeyHint />
+              </>
+            ) : checked ? (
+              <>
+                {t('Verder met', 'Continue with')} <KeyHint />
+              </>
+            ) : (
+              <>
+                {t('Kies met', 'Choose with')} <kbd>{letters[0]}</kbd>–
+                <kbd>{letters[letters.length - 1]}</kbd> {t('en ga verder met', 'and go on with')}{' '}
+                <KeyHint />
+              </>
+            )}
+          </p>
+        )}
         <div className="actions">
           {!first && (
-            <button className="secondary" onClick={previous}>
+            <button className="secondary" data-action="previous" onClick={previous}>
               {t('Vorige', 'Previous')}
+            </button>
+          )}
+          {skip && !checked && (
+            <button className="secondary skip-button" data-action="skip" onClick={skip}>
+              {t('Overslaan', 'Skip')}
             </button>
           )}
           {!mock && !checked ? (
             <button className="primary" disabled={!chosen} onClick={check}>
-              {t('Controleer antwoord', 'Check answer')}
+              {t('Controleer', 'Check')}
               {shortcuts && <KeyHint />}
             </button>
           ) : (
@@ -360,13 +414,8 @@ export function QuestionColumns({
               {shortcuts && <KeyHint />}
             </button>
           )}
-          {skip && !checked && (
-            <button className="text-button skip-button" data-action="skip" onClick={skip}>
-              {t('Overslaan', 'Skip')}
-            </button>
-          )}
         </div>
-      </section>
+      </div>
     </div>
   );
 }

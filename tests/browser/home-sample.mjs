@@ -98,7 +98,7 @@ async function answer(correct = true) {
   const { q } = await currentQuestion();
   const value = correct ? q.answer : Object.keys(q.options).find((value) => value !== q.answer);
   await click(`.home-sample input[value="${value}"]`);
-  await click('.home-sample .question .primary');
+  await click('.home-sample .answer-bar .primary');
   await wait(`document.querySelector('.home-sample .answer-feedback')`);
 }
 const history = `JSON.stringify((()=>{const s=JSON.parse(localStorage.getItem('oefenschrift.study.v2'));return {records:s.records,checks:s.checks,active:s.active,sessions:s.sessions}})())`;
@@ -144,7 +144,7 @@ try {
     `!!document.querySelector('.home-sample .answer-wrong')&&!!document.querySelector('.home-sample .answer-correct')`,
     'A wrong answer reveals the correction and source explanation',
   );
-  await click('.home-sample .question .primary');
+  await click('.home-sample .answer-bar .primary');
   await check(
     `document.querySelector('.sample-heading').textContent.includes('Question 2 of 3')&&document.activeElement===document.querySelector('.sample-heading h3')`,
     'Next moves to listening and focuses its heading',
@@ -180,12 +180,12 @@ try {
     `!!document.querySelector('.home-sample .transcript')`,
     'Checking reveals the listening transcript',
   );
-  await click('.home-sample .question .secondary');
+  await click('.home-sample .answer-bar .secondary');
   await check(
     `!!document.querySelector('.home-sample .answer-wrong')&&document.querySelector('.home-sample input:checked').disabled`,
     'Previous preserves the checked reading answer',
   );
-  await click('.home-sample .question .primary');
+  await click('.home-sample .answer-bar .primary');
   await viewport(1440);
   await click('#language-control [aria-label="Nederlands"]');
   await check(
@@ -193,7 +193,7 @@ try {
     'Changing language preserves the current question and feedback',
   );
   await click('#language-control [aria-label="English"]');
-  await click('.home-sample .question .primary');
+  await click('.home-sample .answer-bar .primary');
   await check(
     `document.querySelector('.sample-heading').textContent.includes('Question 3 of 3')`,
     'Third question covers KNM',
@@ -213,7 +213,7 @@ try {
   await check(`document.documentElement.scrollWidth<=innerWidth`, 'KNM sample fits a 320px phone');
   await viewport(1440);
   await answer();
-  await click('.home-sample .question .primary');
+  await click('.home-sample .answer-bar .primary');
   await check(
     `document.querySelector('.sample-score').textContent==='2 of 3 correct'&&document.querySelectorAll('.sample-scores li').length===3`,
     'Final result totals the answers and lists each subject',
@@ -241,9 +241,9 @@ try {
     `!!document.querySelector('.home-sample .answer-wrong')&&document.querySelector('.sample-heading').textContent.includes('Question 1 of 3')`,
     'Result review returns to the saved first answer',
   );
-  await click('.home-sample .question .primary');
-  await click('.home-sample .question .primary');
-  await click('.home-sample .question .primary');
+  await click('.home-sample .answer-bar .primary');
+  await click('.home-sample .answer-bar .primary');
+  await click('.home-sample .answer-bar .primary');
   await check(
     `document.querySelector('.sample-results .primary').textContent.includes('Reading')`,
     'Result suggests practice for the missed subject',
@@ -262,7 +262,7 @@ try {
   const b1 = await currentQuestion();
   if (b1.item.level !== 'B1') throw Error('B1 preference did not select B1 source');
   await answer();
-  await click('.home-sample .question .primary');
+  await click('.home-sample .answer-bar .primary');
   await click('#level-control [data-choice="A2"]');
   await check(
     `document.querySelector('.sample-heading').textContent.includes('Question 1 of 3')&&!document.querySelector('.home-sample input:checked')`,

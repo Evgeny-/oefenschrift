@@ -155,8 +155,8 @@ try {
     'Round selectors have no outer or inner borders',
   );
   await check(
-    `getComputedStyle(document.querySelector('.selection-indicator')).backgroundColor==='rgb(243, 223, 160)'`,
-    'Active setting uses softer yellow than primary actions',
+    `getComputedStyle(document.querySelector('#level-control .selection-indicator')).backgroundColor==='rgb(247, 129, 62)'&&getComputedStyle(document.querySelector('#theme-control .selection-indicator')).backgroundColor==='rgb(253, 236, 226)'`,
+    'The level is filled with the app orange; other settings use the soft orange pill',
   );
   await check(
     `Array.from(document.querySelectorAll('.segments .language-flag')).every(flag=>{const p=flag.parentElement.getBoundingClientRect(),r=flag.getBoundingClientRect(),i=flag.closest('.segments').querySelector('.selection-indicator').getBoundingClientRect();return Math.abs((p.x+p.width/2)-(r.x+r.width/2))<.1&&Math.abs((p.y+p.height/2)-(r.y+r.height/2))<.1&&(!flag.parentElement.hasAttribute('data-checked')||Math.abs((i.x+i.width/2)-(r.x+r.width/2))<.1)})`,
@@ -454,7 +454,7 @@ try {
   );
   await navigate('/privacy');
   await check(
-    `document.querySelector('h1').textContent==='Privacy'&&document.querySelectorAll('.storage-table tbody tr').length===10&&document.body.innerText.includes('oefenschrift.volume')&&document.body.innerText.includes('oefenschrift.words.v1')&&document.body.innerText.includes('oefenschrift_pass')&&document.body.innerText.includes('oefenschrift.profiles')&&!!document.querySelector('.footer-links a[href="/en/terms"]')`,
+    `document.querySelector('h1').textContent==='Privacy'&&document.querySelectorAll('.storage-table tbody tr').length===11&&document.body.innerText.includes('oefenschrift_start')&&document.body.innerText.includes('oefenschrift.volume')&&document.body.innerText.includes('oefenschrift.words.v1')&&document.body.innerText.includes('oefenschrift_pass')&&document.body.innerText.includes('oefenschrift.profiles')&&!!document.querySelector('.footer-links a[href="/en/terms"]')`,
     'The privacy page lists every cookie and storage item, and the footer links the terms',
   );
   await navigate('/terms');
@@ -523,8 +523,8 @@ try {
   );
   await navigate('/');
   await check(
-    `location.pathname==='/en'&&document.querySelector('h1').textContent==='Practise for the Dutch integration exam'&&!document.querySelector('.home [data-page]')&&document.querySelectorAll('.home-why h3').length===3&&document.querySelectorAll('.home-why .reason-icon').length===3&&document.querySelector('.home-why h3').textContent==='Always free'&&document.querySelector('.home-section h2')&&!document.querySelector('.home-nav')&&document.querySelector('.wordmark').getAttribute('href')==='/en'&&getComputedStyle(document.querySelector('.home-hero .primary')).textDecorationLine==='none'`,
-    'The home page states what the site is, offers one action without an underline and three reasons',
+    `location.pathname==='/en'&&document.querySelector('h1').textContent==='Pick up where you left off'&&!document.querySelector('.home [data-page]')&&!document.querySelector('.home-why')&&document.querySelectorAll('.home-today .primary').length===1&&document.querySelector('.today-words [data-action="word-practice"]')&&document.querySelectorAll('.home-subjects .set-ring').length===5&&document.querySelector('.home-section h2')&&!document.querySelector('.home-nav')&&document.querySelector('.wordmark').getAttribute('href')==='/en'&&getComputedStyle(document.querySelector('.today-continue .primary')).textDecorationLine==='none'`,
+    'A returning learner starts on where they were: one action without an underline, words for today and rings per part',
   );
   await check(
     `document.querySelector('[data-item=${JSON.stringify(draft.id)}]')?.textContent.includes('draft saved')&&document.querySelector('[data-item=${JSON.stringify(draft.id)}] .entry-icon .icon-speaking')`,
@@ -533,9 +533,9 @@ try {
   await navigate('/sets/a2-listening-01');
   await wait(`!!document.querySelector('.question')`);
   await evaluate(`document.querySelector('.wordmark').click();true;`);
-  await wait(`location.pathname==='/en'&&!!document.querySelector('.home-hero .primary')`);
+  await wait(`location.pathname==='/en'&&!!document.querySelector('.today-continue .primary')`);
   await check(
-    `document.querySelector('.home-hero .primary').textContent.startsWith('Start with')&&!document.querySelector('.home [data-set="a2-listening-01"]')`,
+    `document.querySelector('.today-continue .primary').textContent.startsWith('Start')&&!document.querySelector('.home [data-set="a2-listening-01"]')`,
     'The wordmark leads home and a set only opened, never answered, is not offered to continue',
   );
   // The level check: offered on the start page, ten questions without feedback, a result per subject.
@@ -559,10 +559,10 @@ try {
     `Object.keys(JSON.parse(localStorage.getItem('oefenschrift.study.v2')).records).length`,
   );
   await check(
-    `document.querySelector('.home-hero [data-action="level-check"]')?.textContent==='Take the level check'&&!document.querySelector('.home-spec')`,
+    `document.querySelector('.home-head [data-action="level-check"]')?.textContent==='Take the level check'&&!document.querySelector('.home-spec')`,
     'The start page offers the level check beside the practice set',
   );
-  await click('.home-hero [data-action="level-check"]');
+  await click('.home-head [data-action="level-check"]');
   await wait(
     `location.pathname==='/en/a2/level-check'&&!!document.querySelector('[data-action="start-check"]')`,
   );
@@ -574,7 +574,7 @@ try {
   await wait(`!!document.querySelector('.question')`);
   await check(`!document.querySelector('.session-clock')`, 'The level check hides the timer');
   await check(
-    `document.querySelector('.toolbar .back').textContent.includes('Stop the check')&&document.querySelector('.session-position span').textContent==='Question 1 of 10'&&document.querySelector('.exercise-meta p').textContent.includes('Level check')`,
+    `document.querySelector('.toolbar .back').textContent.includes('Stop the check')&&document.querySelector('.session-count').textContent==='Question 1 of 10'&&document.querySelector('.session-tag').textContent==='Level check'`,
     'The check runs in the exercise layout with its own toolbar',
   );
   let sawFeedback = false;
@@ -584,7 +584,7 @@ try {
     await key('\uE007');
     if (n < 10)
       await wait(
-        `document.querySelector('.session-position span')?.textContent==='Question ${n + 1} of 10'`,
+        `document.querySelector('.session-count')?.textContent==='Question ${n + 1} of 10'`,
       );
     if (await evaluate(`!!document.querySelector('.answer-feedback')`)) sawFeedback = true;
   }
@@ -602,7 +602,7 @@ try {
   );
   await navigate('/');
   await check(
-    `document.querySelector('.home [data-check]')&&!document.querySelector('[data-action="level-check"]')&&document.querySelector('.home-hero .primary')`,
+    `document.querySelector('.home [data-check]')&&!document.querySelector('[data-action="level-check"]')&&document.querySelectorAll('.home-today .primary').length===1`,
     'The start page lists the check result and keeps one primary action',
   );
   // A speaking set: the spoken cue is the full player and learns its length even when the clip

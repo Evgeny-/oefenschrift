@@ -28,6 +28,21 @@ textarea {
 .nav-icon {
   transition: opacity var(--motion);
 }
+/* Buttons lift at the pace of their colour and settle quickly when pressed. */
+:is(.primary, .secondary, .record-button, .answer-option) {
+  transition:
+    background-color var(--motion),
+    border-color var(--motion),
+    box-shadow var(--motion),
+    color var(--motion),
+    transform var(--motion);
+}
+:is(.primary, .secondary, .record-button):active {
+  transition-duration: 60ms;
+}
+.key-hint {
+  transition: transform var(--motion-move);
+}
 /* The answer field grows to its text smoothly. */
 #open-answer {
   transition:

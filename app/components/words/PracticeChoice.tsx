@@ -24,6 +24,7 @@ import {
   today,
   type PracticeMode,
 } from '../../domain/word-practice';
+import { Tile } from '../home/Tiles';
 
 export const dutch = { lang: 'nl', translate: 'no' } as const;
 export const practicePath = wordPath(PRACTICE);
@@ -58,20 +59,42 @@ export function useModeName() {
     })[mode];
 }
 
-function PoolLink({ to, mode, title, detail, aside = undefined, className = '', icon = to }) {
+function PoolLink({
+  to,
+  mode,
+  title,
+  detail,
+  aside = undefined,
+  className = '',
+  icon = to,
+  tile = undefined,
+}: {
+  to: string;
+  mode;
+  title: React.ReactNode;
+  detail: React.ReactNode;
+  aside?: React.ReactNode;
+  className?: string;
+  icon?: string;
+  tile?: string;
+}) {
   return (
     <AppLink
       className={`words-group ${className}`}
       to={practicePath}
       search={practiceSearch(mode, to)}
     >
-      <span className="words-icon" data-icon={to}>
-        {(LEVEL_POOLS as readonly string[]).includes(to) ? (
-          <span className="words-level">{to.toUpperCase()}</span>
-        ) : (
-          <WordIcon name={icon} />
-        )}
-      </span>
+      {tile ? (
+        <Tile kind={tile} />
+      ) : (
+        <span className="words-icon" data-icon={to}>
+          {(LEVEL_POOLS as readonly string[]).includes(to) ? (
+            <span className="words-level">{to.toUpperCase()}</span>
+          ) : (
+            <WordIcon name={icon} />
+          )}
+        </span>
+      )}
       <span className="words-group-copy">
         <span className="words-group-name">{title}</span>
         <span className="words-group-detail">{detail}</span>
@@ -170,7 +193,7 @@ export default function Choice({
             <div className="words-start practice-start">
               <PoolLink
                 to={MY_PRACTICE}
-                icon="practice"
+                tile="practice"
                 mode={mode}
                 className="words-card"
                 title={name(MY_PRACTICE)}
@@ -192,6 +215,7 @@ export default function Choice({
               />
               <PoolLink
                 to="mistakes"
+                tile="again"
                 mode={mode}
                 className="words-card"
                 title={name('mistakes')}
@@ -199,6 +223,7 @@ export default function Choice({
               />
               <PoolLink
                 to={MY_LIST}
+                tile="mine"
                 mode={mode}
                 className="words-card"
                 title={t('Mijn lijst', 'My list')}

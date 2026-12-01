@@ -26,7 +26,13 @@ export function checkDate(session, lang) {
 }
 // One line with the counts per subject, used wherever a finished check is listed.
 export function checkLine(session, catalogue, t, name) {
-  const s = checkSummary(session, catalogue);
+  return checkCounts(checkSummary(session, catalogue), t, name);
+}
+export function checkCounts(
+  s: { correct: number; total: number; parts: { part: string; correct: number; total: number }[] },
+  t,
+  name,
+) {
   return `${s.correct} ${t('van', 'of')} ${s.total} ${t('goed', 'correct')} · ${s.parts
     .map((p) => `${name(p.part)} ${p.correct}/${p.total}`)
     .join(' · ')}`;
@@ -204,8 +210,8 @@ export function CheckResult() {
                     `${name(s.weakest.part)} went least well: ${s.weakest.correct} of ${s.weakest.total}. Begin there${s.second ? `; ${name(s.second.part).toLowerCase()} comes next` : ''}.`,
                   )
                 : t(
-                    'Alles goed. Kies een onderdeel om te oefenen, of doe het proefexamen.',
-                    'All correct. Pick a subject to practise, or take the practice test.',
+                    'Alles goed. Kies een onderdeel om te oefenen.',
+                    'All correct. Pick a subject to practise.',
                   )}
             </p>
             <div className="actions">
@@ -226,8 +232,8 @@ export function CheckResult() {
                   </AppLink>
                 )
               ) : (
-                <AppLink className="primary" to="mock">
-                  {t('Naar het proefexamen', 'To the practice test')}
+                <AppLink className="primary" to="home">
+                  {t('Naar de start', 'To the start page')}
                 </AppLink>
               )}
               <AppLink className="text-button" to="check">

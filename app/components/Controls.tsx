@@ -116,7 +116,7 @@ function InfoPopover({ label, title, children }) {
         </svg>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Positioner side="top" sideOffset={8}>
+        <Popover.Positioner className="popover-positioner" side="top" sideOffset={8}>
           <Popover.Popup className="info-popup">
             <Popover.Title className="sr-only">{title}</Popover.Title>
             <Popover.Description>{children}</Popover.Description>

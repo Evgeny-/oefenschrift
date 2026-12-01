@@ -1,8 +1,12 @@
 /* Exercise text, evidence and answers. */
+/* One row: the title on the left; on the right where the learner is in the set, the clock and
+   the like/dislike buttons. On a narrow screen the right group wraps under the title. */
 .exercise-heading {
-  display: grid;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.25rem;
 }
 .exercise-heading .heading {
   flex: 1 1 18rem;
@@ -12,20 +16,13 @@
 .exercise-heading h1 {
   overflow-wrap: anywhere;
 }
-.exercise-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  color: var(--muted);
-  font-size: var(--text-small);
-}
 .exercise-tools {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-left: auto;
+  color: var(--muted);
+  font-size: var(--text-small);
 }
 .exercise-tools .report-trigger {
   white-space: nowrap;
@@ -57,21 +54,60 @@
 .session-position {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
+  margin-right: 0.5rem;
   font-size: var(--text-small);
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.session-progress {
+.session-tag {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--tab-selected);
+  color: var(--tab-ink);
+  font-weight: 600;
+}
+/* Progress as beads: done in the app colour, the current one ringed, the rest grey. */
+.beads {
+  display: flex;
   flex: 1;
-  height: 3px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4375rem;
 }
-.session-progress::-webkit-progress-value {
-  background: var(--action);
+.beads i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--quiet);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background-color var(--motion),
+    box-shadow var(--motion);
 }
-.session-progress::-moz-progress-bar {
+.beads i[data-state='done'] {
   background: var(--action);
+  box-shadow: none;
+}
+.beads i[data-state='current'] {
+  background: var(--tab-selected);
+  box-shadow: inset 0 0 0 3px var(--action);
+}
+.beads[data-many] {
+  flex: none;
+  width: 10rem;
+  flex-wrap: nowrap;
+  gap: 0.1875rem;
+}
+.beads[data-many] i {
+  flex: 1;
+  width: auto;
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+}
+.beads[data-many] i[data-state='current'] {
+  box-shadow: inset 0 0 0 1.5px var(--action);
 }
 .exercise-columns {
   display: grid;
@@ -87,7 +123,7 @@
   padding: 1.75rem 2rem 2rem;
   background: var(--sheet);
   border: 1px solid var(--sheet-line);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-panel);
 }
 .sheet-label {
   display: block;
@@ -123,30 +159,50 @@ legend {
   padding: 0;
   margin-bottom: 1rem;
 }
+/* Answers are white rows with the letter the keyboard chooses them by, on the same soft depth
+   as the buttons: a thin line and a low shadow that grows under the pointer. The chosen one
+   takes the soft orange with an orange line, and its letter fills with a small pop. */
 .answer-option {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 0.75rem 0.875rem;
-  min-height: 2.75rem;
-  margin-top: 0.5rem;
-  border: 1px solid var(--control-border);
+  padding: 0.875rem 1rem;
+  min-height: 3.25rem;
+  margin-top: 0.625rem;
   border-radius: var(--radius-control);
   background: var(--option);
+  box-shadow:
+    inset 0 0 0 1px var(--control-border),
+    0 1px 2px rgb(20 22 26 / 0.05);
   cursor: pointer;
   font-size: var(--text-reading);
   line-height: 1.5;
 }
 .answer-option:hover:has(input:not(:disabled)) {
-  background: var(--sheet);
-  border-color: var(--control-hover);
+  box-shadow:
+    inset 0 0 0 1px var(--control-hover),
+    0 8px 18px -12px var(--card-shadow);
 }
 .answer-option:has(input:checked):not(.answer-wrong):not(.answer-correct) {
   background: var(--selected);
-  border-color: var(--control-hover);
+  box-shadow:
+    inset 0 0 0 1.5px var(--action),
+    0 8px 18px -12px var(--action-shadow);
+}
+.answer-option:has(input:checked):not(.answer-wrong):not(.answer-correct) .answer-letter {
+  animation: letter-pop 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes letter-pop {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: none;
+  }
 }
 .answer-option:has(input:disabled) {
   cursor: default;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .answer-option input {
   position: absolute;
@@ -156,40 +212,101 @@ legend {
 }
 .answer-option:has(input:focus-visible) {
   outline: 2px solid var(--focus);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 .answer-option input:focus-visible {
   outline: none;
 }
-.answer-letter {
+.answer-letter,
+.answer-bar-hint kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 1.625rem;
+  min-width: 1.625rem;
   height: 1.625rem;
-  margin-top: 0.0625rem;
+  padding: 0 0.3125rem;
+  border-radius: 0.375rem;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--control-border);
+  color: var(--ink);
+  font-family: inherit;
   font-size: var(--text-small);
   font-weight: 600;
-  color: var(--muted);
-  background: var(--quiet);
-  border-radius: 50%;
+  line-height: 1;
+}
+.answer-letter {
+  margin-top: 0.0625rem;
 }
 .answer-option:has(input:checked):not(.answer-wrong):not(.answer-correct) .answer-letter {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--action);
+  color: var(--button-text);
+  box-shadow: none;
 }
 .answer-correct {
-  border-color: var(--ink);
   background: var(--sheet);
 }
+.answer-option.answer-correct:has(input) {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
 .answer-correct .answer-letter {
-  background: var(--mark);
-  color: var(--mark-ink);
+  background: var(--ink);
+  color: var(--sheet);
+  box-shadow: none;
 }
 .answer-wrong > span[lang] {
   text-decoration: line-through;
   color: var(--muted);
+}
+/* The bar of actions across the foot of the exercise: it stays in view while a long text
+   scrolls and comes to rest under the columns at the end. */
+.answer-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 0 calc(-1 * var(--inset));
+  padding: 0.875rem var(--inset);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--content-paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.answer-bar .actions {
+  margin: 0 0 0 auto;
+  gap: 0.75rem;
+}
+.answer-bar-hint {
+  display: none;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.answer-bar-hint .key-hint {
+  display: inline-flex;
+  min-width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.375rem;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--control-border);
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .answer-bar-hint {
+    display: inline-flex;
+  }
+}
+.home-sample .answer-bar {
+  position: static;
+  margin: 0;
+  padding: 1rem 0 0;
+  background: none;
+  backdrop-filter: none;
 }
 .answer-feedback {
   margin-top: 1.5rem;

@@ -141,7 +141,7 @@ try {
   await check(`!document.querySelector('.session-clock')`, 'A1 reading practice hides the timer');
   // A failed local report must retain the learner's checked answer.
   await click(`.question input[value="${questions[0].q.answer}"]`);
-  await click('.question .primary');
+  await click('.answer-bar .primary');
   await wait(`document.querySelector('.answer-feedback.correct')`);
   await check(
     `!!document.querySelector('.passage mark')`,
@@ -166,7 +166,7 @@ try {
     `!!document.querySelector('.answer-feedback.correct')`,
     'Reload restores the checked A1 answer',
   );
-  await click('.question .primary');
+  await click('.answer-bar .primary');
   await wait(
     `document.querySelector('.question legend')?.textContent.includes(${JSON.stringify(questions[1].q.prompt)})`,
   );
@@ -190,9 +190,9 @@ try {
       `document.querySelector('.question legend')?.textContent.includes(${JSON.stringify(q.prompt)})`,
     );
     await click(`.question input[value="${q.answer}"]`);
-    await click('.question .primary');
+    await click('.answer-bar .primary');
     await wait(`document.querySelector('.answer-feedback.correct')`);
-    await click('.question .primary');
+    await click('.answer-bar .primary');
   }
   await wait(`document.querySelector('.result-total')`);
   await check(

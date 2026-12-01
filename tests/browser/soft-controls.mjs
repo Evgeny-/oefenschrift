@@ -125,7 +125,13 @@ try {
   );
   await shot('writing-dark');
   await click('#theme-control [aria-label="Light"]');
-  await click('[data-page="mock"]');
+  // The practice test left the menu on 1 December 2026; its page still has the switch.
+  const level = await evaluate(`location.pathname.match(/\\/(a2|b1)(\\/|$)/)?.[1]||'a2'`);
+  await send('browsingContext.navigate', {
+    context,
+    url: `http://127.0.0.1:8767/en/${level}/practice-test`,
+    wait: 'complete',
+  });
   await check(
     `document.querySelector('.toggle')&&getComputedStyle(document.querySelector('.toggle-thumb')).transitionProperty.includes('transform')`,
     'Base UI switch is restored with thumb motion',

@@ -336,6 +336,17 @@ export function retrySession(session, catalogue, now = Date.now()): Session {
 export function hasProgress(session) {
   return !!session && (session.index > 0 || Object.keys(session.answers || {}).length > 0);
 }
+// A learner who has done anything here: the start page then opens on where they were
+// instead of introducing the site.
+export function isReturning(state) {
+  return (
+    Object.values(state.records || {}).some((record: any) => record?.completed) ||
+    (state.checks || []).length > 0 ||
+    hasProgress(state.active) ||
+    Object.values(state.sessions || {}).some(hasProgress) ||
+    Object.values(state.drafts || {}).some((draft) => String(draft || '').trim())
+  );
+}
 export function matchesSet(session, set) {
   return (
     !!session &&

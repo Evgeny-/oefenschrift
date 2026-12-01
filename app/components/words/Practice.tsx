@@ -5,8 +5,9 @@ import AppLink from '../AppLink';
 import { allCards, modeCards, useDictionary, type WordPrefsApi } from './useWordPrefs';
 import Choice, { practicePath, useModeName, usePoolName } from './PracticeChoice';
 import { ArticleCard, FlashCard } from './PracticeCards';
+import { Tile } from '../home/Tiles';
 import { track } from '../../domain/telemetry';
-import type { WordEntry } from '../../domain/words';
+import { MY_LIST, type WordEntry } from '../../domain/words';
 import {
   buildMixRound,
   buildRound,
@@ -157,7 +158,11 @@ function Round({
   const next = () => setPosition((p) => p + 1);
   const heading = (
     <div className="heading practice-heading">
-      <div>
+      <Tile
+        kind={poolKey === MY_LIST ? 'mine' : poolKey === 'mistakes' ? 'again' : 'practice'}
+        className="practice-tile"
+      />
+      <div className="practice-title">
         <h1 tabIndex={-1}>{name(poolKey)}</h1>
         <p className="practice-mode-name">
           {mode === 'mix' && card ? `${modeName('mix')} · ${modeName(card.mode)}` : modeName(mode)}

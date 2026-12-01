@@ -152,8 +152,8 @@ try {
   await shot('listening-options');
   await click('.answer-option:has(input[value="A"])');
   await shot('listening-selected');
-  await click('.question .primary');
-  await click('.question .primary');
+  await click('.answer-bar .primary');
+  await click('.answer-bar .primary');
   await check(
     `document.querySelector('h1').textContent===${JSON.stringify(listeningQuestions[1].item.title)}&&document.querySelector('.question')&&location.pathname==='/en/sets/${listening.id}'`,
     'Next leads straight to the next listening question, without an intermediate result',
@@ -218,9 +218,9 @@ try {
   for (let n = 0; n < 20 && (await evaluate(`!!document.querySelector('.question')`)); n++) {
     if (await evaluate(`!document.querySelector('.answer-feedback')`)) {
       await click('.answer-option:has(input[value="A"])');
-      await click('.question .primary');
+      await click('.answer-bar .primary');
     }
-    await click('.question .primary');
+    await click('.answer-bar .primary');
   }
   await check(
     `document.querySelector('h1').textContent==='Set afgerond'&&document.querySelector('[data-action="continue-practice"]').textContent==='Volgende set'`,
@@ -267,8 +267,8 @@ try {
   await navigate('/exercise/A2%3Alistening%3Atandarts%3A1');
   for (const question of bank.find((item) => item.id === 'A2:listening:tandarts:1').questions) {
     await click(`.answer-option:has(input[value="${question.answer}"])`);
-    await click('.question .primary');
-    await click('.question .primary');
+    await click('.answer-bar .primary');
+    await click('.answer-bar .primary');
   }
   await check(
     `document.querySelector('[data-action="continue-practice"]').textContent==='Volgende oefening'`,
@@ -281,8 +281,8 @@ try {
   );
   await click('#theme-control [aria-label="Donker"]');
   await check(
-    `getComputedStyle(document.body).backgroundColor==='rgb(26, 26, 25)'&&getComputedStyle(document.querySelector('.workspace')).backgroundColor==='rgb(38, 38, 37)'`,
-    'Dark mode puts the darker charcoal sidebar beside the charcoal content',
+    `getComputedStyle(document.body).backgroundColor==='rgb(28, 30, 34)'&&getComputedStyle(document.querySelector('.workspace')).backgroundColor==='rgb(19, 20, 23)'`,
+    'Dark mode puts the charcoal sidebar beside the darker content ground',
   );
   await shot('listening-dark');
   await click('[data-page="writing"]');

@@ -27,10 +27,13 @@
   display: flex;
   flex-direction: column;
   /* A little more air above the wordmark and between it and the level choice. */
-  padding: 2.625rem 1.25rem 2rem;
+  padding: 2.25rem 1.125rem 2rem;
   border-right: 1px solid var(--line);
   background: var(--paper);
   min-width: 0;
+  /* On a short window the sidebar scrolls; a thin quiet bar instead of a heavy one. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 /* The strip wrapper only exists for phones; on wider screens it is transparent to the column. */
 .nav-strip {
@@ -58,7 +61,7 @@
 .wordmark .accent {
   fill: var(--action);
 }
-/* The "oe" is dark on the yellow in both themes: ink by day, the sidebar's charcoal at night. */
+/* The "oe" is dark on the orange in both themes: ink by day, the sidebar's charcoal at night. */
 .wordmark .on-accent {
   fill: currentColor;
 }
@@ -124,13 +127,25 @@
   width: 2.25rem;
   padding-left: 0;
   padding-right: 0;
+  font-weight: 600;
 }
-.sidebar > nav {
+/* The level is the one choice filled with the app colour; other settings use the soft pill. */
+#level-control .selection-indicator,
+#level-control .segments:not([data-positioned]) .segment[data-checked] {
+  background: var(--action);
+}
+#level-control .segment[data-checked] {
+  color: var(--button-text);
+}
+.sidebar > nav,
+.nav-strip > nav {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.125rem;
 }
 .utility-nav {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
 }
 .nav-link {
   display: flex;
@@ -141,23 +156,30 @@
   border: 0;
   background: none;
   text-align: left;
-  padding: 0.5rem 0;
+  /* The pill reaches a little past the column, so icons and labels stay aligned with the
+     wordmark and the level choice above them. */
+  width: calc(100% + 1.25rem);
+  margin: 0 -0.625rem;
+  padding: 0.4375rem 0.625rem;
   min-height: 2.5rem;
-  width: 100%;
   font-size: var(--text-body);
   line-height: 1.5;
   font-weight: 400;
-  border-radius: 0.25rem;
-  color: var(--muted);
-}
-.nav-link:hover {
+  border-radius: 0.625rem;
   color: var(--ink);
 }
+.nav-link:hover {
+  background: var(--quiet);
+}
+/* The current place is the one tinted pill in the sidebar: the label in ink and only the icon
+   in orange. Darker orange text on the peach tint read as brown (1 December 2026). */
 .nav-link[aria-current='page'] {
+  background: var(--nav-selected);
   color: var(--ink);
   font-weight: 600;
 }
-/* A new section: a small pill in the soft selected-pill tokens just after the label. */
+/* A new section: a small pill in the soft tint just after the label; quiet, since the orange
+   at full strength shouted (1 December 2026). */
 .nav-new {
   margin-left: 0.125rem;
   padding: 0.0625rem 0.4375rem;
@@ -182,14 +204,14 @@
 }
 .nav-icon {
   flex: none;
-  opacity: 0.7;
+  color: var(--muted);
   overflow: visible;
 }
 .nav-icon * {
   transform-box: view-box;
 }
 .nav-link[aria-current='page'] .nav-icon {
-  opacity: 1;
+  color: var(--action);
 }
 /* Each icon moves once when the learner navigates to its section (not on page load, not on hover): the book opens,
    the headphones nod, the pen writes, the microphone sounds, the mill turns, the word
@@ -341,11 +363,9 @@
 }
 .sidebar .control-label,
 .preferences-choices .control-label {
-  font-size: var(--text-micro);
+  font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.4;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
 }
 .mobile-preferences {
   display: none;
@@ -400,6 +420,11 @@
   color: var(--muted);
   font-size: var(--text-small);
   white-space: nowrap;
+}
+/* The way back out of a task: a quiet link with its arrow, no underline. */
+.toolbar .back {
+  font-weight: 600;
+  text-decoration: none;
 }
 .toolbar {
   display: flex;

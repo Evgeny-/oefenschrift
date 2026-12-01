@@ -121,9 +121,9 @@ try {
   for (let i = 0; i < total; i++) {
     await wait(`document.querySelector('.answer-option input')`);
     await click('.answer-option:has(input)');
-    await click('.question .primary'); // check
+    await click('.answer-bar .primary'); // check
     if (i === total - 1) await evaluate(translateTaskColumn);
-    await click('.question .primary'); // next
+    await click('.answer-bar .primary'); // next
     await evaluate('new Promise(r=>setTimeout(r,200))');
   }
 
@@ -151,7 +151,7 @@ try {
   await wait(`document.querySelector('.answer-option input')`);
   await evaluate(translateTaskColumn);
   await click('.answer-option:has(input)');
-  await click('.question .primary'); // check -> reveals evidence highlight
+  await click('.answer-bar .primary'); // check -> reveals evidence highlight
   await evaluate('new Promise(r=>setTimeout(r,200))');
   await check(
     `!/went wrong|reload|something went/i.test(document.querySelector('main h1')?.textContent||'')`,

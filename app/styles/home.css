@@ -22,16 +22,226 @@
 .home-hero .actions {
   margin-top: 1.75rem;
 }
+/* A returning learner's start page (1 December 2026): the day and the level above a title,
+   then two white panels — the set to carry on with and the words for today. */
+.home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home-date {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.home-head h1 {
+  margin-top: 0.25rem;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.home-today {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.today-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.today-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+.today-chip {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--tab-selected);
+  color: var(--tab-ink);
+}
+.today-chip .nav-icon {
+  color: inherit;
+}
+.today-continue {
+  padding-right: 12rem;
+  min-height: 15rem;
+}
+.today-continue h2 {
+  margin-top: 0.875rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.today-continue > .today-tile {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 9.75rem;
+  height: 9.75rem;
+  border-radius: 1.125rem;
+}
+.today-continue > .today-tile svg {
+  width: 9.5rem;
+  height: 9.5rem;
+  right: -0.5rem;
+  bottom: -0.625rem;
+}
+.today-segments {
+  display: flex;
+  gap: 0.375rem;
+  margin-top: 1rem;
+}
+.today-segments i {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, var(--action) var(--fill), var(--quiet) var(--fill));
+}
+.today-note {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.today-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.today-link {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+.today-link:hover {
+  color: var(--ink);
+}
+.today-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.today-count > span:not(.subject-tile) {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.today-count strong {
+  display: block;
+  font-family: 'Nunito', 'Helvetica Neue', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.today-count > strong + span {
+  flex: 1;
+  align-self: flex-end;
+  margin-bottom: 0.375rem;
+}
+.today-words .today-tile {
+  width: 5.5rem;
+  height: 5.5rem;
+  transform: rotate(3deg);
+}
+.today-words .today-tile svg {
+  width: 6rem;
+  height: 6rem;
+}
+.today-words .secondary {
+  align-self: flex-start;
+  margin-top: auto;
+}
+@media (max-width: 52rem) {
+  .home-today {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 44rem) {
+  .home-head h1 {
+    font-size: 1.625rem;
+  }
+  .home-head .secondary {
+    display: none;
+  }
+  .home-today {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .today-panel {
+    padding: 1.125rem;
+    border-radius: var(--radius-surface);
+  }
+  .today-continue {
+    min-height: 0;
+    padding-right: 1.125rem;
+  }
+  .today-continue h2 {
+    max-width: calc(100% - 5rem);
+    font-size: 1.25rem;
+  }
+  .today-continue > .today-tile {
+    top: 1rem;
+    right: 1rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 0.875rem;
+  }
+  .today-continue > .today-tile svg {
+    width: 4.75rem;
+    height: 4.75rem;
+    right: -0.375rem;
+    bottom: -0.375rem;
+  }
+  .today-continue .primary {
+    flex: 1;
+  }
+  .today-link {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .today-words .today-tile {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .today-words .today-tile svg {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+}
 .home-section {
   margin-top: 3rem;
 }
+.home--returning .home-section {
+  margin-top: 2.25rem;
+}
 .home-section > h2 {
   margin-bottom: 0.25rem;
-  font-size: var(--text-small);
-  font-weight: 400;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 /* Start-page rows carry the subject icon in front, like the navigation. */
 .home-list .exercise-entry {
@@ -95,175 +305,159 @@
   line-height: 1.6;
   color: var(--muted);
 }
-/* Subject colours help people recognise each practice area. Artwork is decorative;
-   labels and set counts remain live text and the whole tile is an ordinary link. */
-.home-subjects {
+/* The parts and the word lists are white cards with a coloured tile each (1 December 2026):
+   the colour lives in the tiles, never in the chrome, so the app keeps its one orange.
+   Artwork is decorative; names and counts stay live text and the whole card is one link. */
+.subject-tile {
+  --c: #3156e6;
+  --sh: color-mix(in oklab, var(--c) 72%, #000);
+  --li: color-mix(in oklab, var(--c) 40%, #fff);
+  position: relative;
+  display: block;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--c);
+}
+.subject-tile svg {
+  position: absolute;
+  right: -0.375rem;
+  bottom: -0.375rem;
+  width: 4.375rem;
+  height: 4.375rem;
+}
+/* The drawings and the rings repeat what the card's text says, so a selection skips them. */
+.subject-tile,
+.set-ring {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.subject-tile--listening {
+  --c: #f26746;
+}
+.subject-tile--writing {
+  --c: #0a8458;
+}
+.subject-tile--speaking {
+  --c: #f6a6c6;
+}
+.subject-tile--knm {
+  --c: #8a6cf2;
+}
+/* The word tiles are pale, so a shade mixed with black would turn grey: they name a clear
+   mid-tone of their own for the accents instead. */
+.subject-tile--practice {
+  --c: #fde0ec;
+  --sh: #e2709f;
+}
+.subject-tile--top {
+  --c: #e1e7ff;
+  --sh: #5b73e6;
+}
+.subject-tile--themes {
+  --c: #d8f1e5;
+  --sh: #2e9c6a;
+}
+.subject-tile--mine {
+  --c: #ece5ff;
+  --sh: #7d5be8;
+}
+.subject-tile--again {
+  --c: #ffe5dc;
+  --sh: #e2553a;
+}
+.home-subjects,
+.home-words {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(13.5rem, auto);
-  gap: 0.875rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
   margin-top: 1rem;
 }
+.home-words {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .home-subject {
-  --subject-paper: #fff0bd;
-  --subject-accent: #916006;
   position: relative;
-  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 1.25rem;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: var(--radius-surface);
-  background: var(--subject-paper);
+  padding: 1rem;
+  border-radius: var(--radius-panel);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--line);
   color: var(--ink);
   text-decoration: none;
 }
-.home-subject--reading {
-  grid-row: span 2;
-}
-.home-subject--listening {
-  --subject-paper: #e1edff;
-  --subject-accent: #335da6;
-}
-.home-subject--writing {
-  --subject-paper: #ffe2e5;
-  --subject-accent: #ad453c;
-}
-.home-subject--speaking {
-  --subject-paper: #ece3ff;
-  --subject-accent: #6b4bac;
-}
-.home-subject--knm {
-  --subject-paper: #dff1df;
-  --subject-accent: #397543;
-}
 .home-subject:hover {
-  border-color: color-mix(in srgb, var(--subject-accent) 25%, var(--subject-paper));
+  box-shadow:
+    0 0 0 1px var(--control-hover),
+    0 8px 18px -12px var(--card-shadow);
 }
 .home-subject h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 1.25rem;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-}
-.home-subject .nav-icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  color: var(--subject-accent);
+  margin-top: 0.875rem;
+  font-size: var(--text-reading);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 .home-subject p {
-  margin-top: 0.375rem;
-  font-size: var(--text-body);
+  margin-top: 0.125rem;
+  font-size: var(--text-small);
   line-height: 1.4;
-}
-.home-subject-art {
-  position: absolute;
-  z-index: -1;
-  right: -0.25rem;
-  bottom: -0.5rem;
-  width: 48%;
-  max-width: 9rem;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  pointer-events: none;
-}
-.home-subject--reading .home-subject-art {
-  width: 110%;
-  max-width: none;
-  height: auto;
-  max-height: 21rem;
-  right: -9%;
-  bottom: 5.25rem;
-}
-.home-subject-footer {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 4.5rem;
-}
-.home-subject-arrow {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--sheet);
-  color: var(--subject-accent);
-}
-.home-subject-arrow svg {
-  width: 20px;
-  height: 20px;
+  color: var(--muted);
 }
 .home-subject small {
+  margin-top: auto;
+  padding-top: 0.625rem;
   font-size: var(--text-small);
+  font-weight: 600;
   line-height: 1.3;
-  white-space: nowrap;
 }
-[data-theme='dark'] .home-subject {
-  --subject-paper: #423b29;
-  --subject-accent: #f3ce68;
+/* Sets finished of this part at this level, in the app colour. */
+.set-ring {
+  position: absolute;
+  top: 1rem;
+  right: 0.875rem;
+  width: 2.875rem;
+  height: 2.875rem;
+  color: var(--tab-ink);
 }
-[data-theme='dark'] .home-subject--listening {
-  --subject-paper: #29384c;
-  --subject-accent: #a6c5ff;
+.set-ring-track,
+.set-ring-done {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
 }
-[data-theme='dark'] .home-subject--writing {
-  --subject-paper: #482f34;
-  --subject-accent: #f9b4ad;
+.set-ring-track {
+  stroke-opacity: 0.2;
 }
-[data-theme='dark'] .home-subject--speaking {
-  --subject-paper: #3a304d;
-  --subject-accent: #cbb0ff;
+.set-ring-done {
+  stroke-linecap: round;
 }
-[data-theme='dark'] .home-subject--knm {
-  --subject-paper: #2c3e30;
-  --subject-accent: #abd6aa;
+.set-ring text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: currentColor;
+  font-variant-numeric: tabular-nums;
 }
-/* The word lists under the subjects: the same card anatomy in three colours of their own
-   (peach, sand, mint), so they never read as more exam parts. */
-.home-words {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(12rem, auto);
-  gap: 0.875rem;
-  margin-top: 1rem;
+.home-word {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
 }
-.home-word--practice {
-  --subject-paper: #ffe6d5;
-  --subject-accent: #a3511f;
+.home-word .subject-tile {
+  order: -1;
 }
-.home-word--top {
-  --subject-paper: #f3ecdd;
-  --subject-accent: #7a5b2e;
+.home-word h3 {
+  flex: 1 1 8rem;
+  margin-top: 0;
 }
-.home-word--themes {
-  --subject-paper: #d9f0eb;
-  --subject-accent: #2b6e66;
-}
-.home-subject .word-icon {
-  flex: none;
-  color: var(--subject-accent);
-}
-[data-theme='dark'] .home-word--practice {
-  --subject-paper: #4a3326;
-  --subject-accent: #f6b98f;
-}
-[data-theme='dark'] .home-word--top {
-  --subject-paper: #3d3628;
-  --subject-accent: #e2c48e;
-}
-[data-theme='dark'] .home-word--themes {
-  --subject-paper: #253f3b;
-  --subject-accent: #93d6cc;
+.home-word p,
+.home-word small {
+  flex-basis: 100%;
 }
 .home-more {
   margin-top: 2.5rem;
@@ -352,46 +546,61 @@
   color: var(--ink);
 }
 @media (max-width: 64rem) {
-  .home-why,
-  .home-subjects {
+  .home-why {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .home-subject--reading {
-    grid-column: span 2;
-    grid-row: auto;
-  }
-  .home-subject--reading .home-subject-art {
-    width: 15rem;
-    height: 15rem;
-    right: 1rem;
-    bottom: -2rem;
+  .home-subjects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* On a phone the parts become rows: tile, name and count, ring. */
 @media (max-width: 44rem) {
   .home-why,
   .home-subjects,
   .home-words {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
   }
-  .home-subjects,
-  .home-words {
-    grid-auto-rows: minmax(11rem, auto);
+  .home-subject {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.875rem;
+    padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+    border-radius: var(--radius-surface);
   }
-  .home-subject--reading {
-    grid-column: auto;
+  .home-subject .subject-tile {
+    grid-row: 1 / span 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
   }
-  .home-subject--reading .home-subject-art {
-    width: 48%;
-    max-width: 9rem;
-    height: auto;
+  .home-subject .subject-tile svg {
+    width: 3.125rem;
+    height: 3.125rem;
     right: -0.25rem;
-    bottom: -0.5rem;
+    bottom: -0.25rem;
   }
-  .home-subject-footer {
-    padding-top: 1.5rem;
+  .home-subject h3 {
+    grid-column: 2;
+    margin: 0;
+    font-size: var(--text-body);
   }
   .home-subject p {
-    max-width: calc(100% - 7.5rem);
+    display: none;
+  }
+  .home-subject small {
+    grid-column: 2;
+    padding: 0;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .home-subject .set-ring {
+    position: static;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }
 @media (max-width: 44rem) {

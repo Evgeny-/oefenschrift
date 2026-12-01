@@ -7,6 +7,7 @@ import site from '../../content/site.json';
 import {
   PREFERENCES_COOKIE,
   POSITION_COOKIE,
+  START_COOKIE,
   PASS_COOKIE,
   OPS_COOKIE,
   STORAGE_KEY,
@@ -26,6 +27,14 @@ const rows = [
   {
     name: POSITION_COOKIE,
     what: ['Je plaats in de huidige oefenset', 'Your position in the current practice set'],
+    life: ['1 jaar', '1 year'],
+  },
+  {
+    name: START_COOKIE,
+    what: [
+      'Een korte samenvatting van je startpagina: de set om mee verder te gaan en hoe ver je bent, andere open sets en concepten, je laatste niveaucheck, het aantal afgeronde sets en de woorden om te herhalen. Zo toont de server die pagina meteen zoals hij wordt, zonder verspringen; hij bewaart de cookie niet.',
+      'A short summary of your start page: the set to carry on with and how far you are, other open sets and drafts, your last level check, the number of sets finished and the words to review. The server then shows that page as it will be, without it jumping; it does not keep the cookie.',
+    ],
     life: ['1 jaar', '1 year'],
   },
   {

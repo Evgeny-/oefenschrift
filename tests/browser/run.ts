@@ -114,6 +114,8 @@ try {
       }),
     'Firefox',
   );
+  // `npm run test:browser -- words teachers` runs only the named files, for quick iteration.
+  const only = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
   for (const test of production
     ? ['production']
     : [
@@ -130,7 +132,7 @@ try {
         'a1-open',
         'teachers',
         'words',
-      ]) {
+      ].filter((name) => !only.length || only.includes(name))) {
     console.log(`\nFirefox: ${test}`);
     const child = spawn(process.execPath, [`tests/browser/${test}.mjs`], {
       env: environment,

@@ -82,7 +82,13 @@ export default function Preferences() {
             </svg>
           </Popover.Trigger>
           <Popover.Portal>
-            <Popover.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={16}>
+            <Popover.Positioner
+              className="popover-positioner"
+              side="bottom"
+              align="end"
+              sideOffset={8}
+              collisionPadding={16}
+            >
               <Popover.Popup className="preferences-popup">
                 <Popover.Title>{t('Voorkeuren', 'Preferences')}</Popover.Title>
                 <div className="preferences-choices">

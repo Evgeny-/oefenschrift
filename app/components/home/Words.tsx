@@ -1,14 +1,12 @@
 import React from 'react';
 import { useStudyContext } from '../../StudyContext';
-import { mediaUrl } from '../../domain/base';
 import { PRACTICE, TOP_SIZE, WORD_GROUPS, wordPath } from '../../domain/words';
 import AppLink from '../AppLink';
-import { WordIcon } from '../words/WordIcons';
-import { SubjectArrow } from './Subjects';
+import { Tile } from './Tiles';
 
 // The word lists on the start page, under the subjects: the flashcards, the most common words
-// and the theme lists as three cards in the subject cards' anatomy, with colours of their own
-// so they do not read as three more exam parts.
+// and the theme lists, in the subject cards' anatomy with pale tiles of their own, so they do
+// not read as three more exam parts.
 export default function Words() {
   const { t } = useStudyContext(),
     themes = WORD_GROUPS.filter((group) => group.section === 'themes').length;
@@ -41,24 +39,10 @@ export default function Words() {
       <div className="home-words">
         {cards.map(({ key, to, title, text, count }) => (
           <AppLink className={`home-subject home-word home-word--${key}`} key={key} to={to}>
-            <h3>
-              <WordIcon name={key} />
-              <span>{title}</span>
-            </h3>
+            <Tile kind={key} />
+            <h3>{title}</h3>
             <p>{text}</p>
-            <img
-              className="home-subject-art"
-              src={mediaUrl(`images/home/words-${key}.webp`)}
-              alt=""
-              aria-hidden="true"
-              width={512}
-              height={512}
-              decoding="async"
-            />
-            <span className="home-subject-footer">
-              <SubjectArrow />
-              <small>{count}</small>
-            </span>
+            <small>{count}</small>
           </AppLink>
         ))}
       </div>

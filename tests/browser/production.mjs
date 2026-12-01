@@ -260,7 +260,7 @@ try {
   assert.notEqual(await evaluate(`document.querySelector('.app-shell').dataset.hydrated`), 'true');
   const geometry = () =>
     evaluate(
-      `JSON.stringify(['.wordmark','h1','.audio-player','.question','.exercise-meta'].map(selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {selector,x:r.x,y:r.y,width:r.width,height:r.height}}))`,
+      `JSON.stringify(['.wordmark','h1','.audio-player','.question','.exercise-tools'].map(selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {selector,x:r.x,y:r.y,width:r.width,height:r.height}}))`,
     );
   const before = JSON.parse(await geometry());
   checks.push('Listening content is visible while the client entry is blocked');

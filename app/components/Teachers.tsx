@@ -34,7 +34,13 @@ export function ProfileSwitcher() {
           </svg>
         </Menu.Trigger>
         <Menu.Portal>
-          <Menu.Positioner side="bottom" align="start" sideOffset={6} collisionPadding={16}>
+          <Menu.Positioner
+            className="popover-positioner"
+            side="bottom"
+            align="start"
+            sideOffset={6}
+            collisionPadding={16}
+          >
             <Menu.Popup className="profile-menu">
               <Menu.RadioGroup value={profile} onValueChange={(id) => switchStudent(id)}>
                 {list.map((p) => (

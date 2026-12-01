@@ -5,6 +5,9 @@ export const SESSION_KEY = 'oefenschrift.visited';
 export const VOLUME_KEY = 'oefenschrift.volume';
 export const PREFERENCES_COOKIE = 'oefenschrift_preferences';
 export const POSITION_COOKIE = 'oefenschrift_position';
+// A compact copy of the start page this browser would show (domain/start.ts), so the server
+// renders it and nothing moves when the page hydrates.
+export const START_COOKIE = 'oefenschrift_start';
 export const PASS_COOKIE = 'oefenschrift_pass';
 export const OPS_COOKIE = 'oefenschrift_ops';
 export const legacyNames = {

@@ -34,11 +34,12 @@
   font-display: swap;
 }
 
-/* Five text sizes, three text weights. White paper for the content and its sheets, a softly
-   warm sidebar, yellow for actions and evidence. The sidebar keeps a trace of the cream the
-   whole site used to have — 30% of it mixed towards off-white, chosen by the user in
-   September 2026 because the full cream beside white read too saturated — with hairlines
-   and fills of its own; at night it is the darker of two charcoals. */
+/* Five text sizes, three text weights. One app colour, orange, for actions, the current
+   place and the logo (chosen on 1 December 2026 from the second redesign round, «Тренажёр»;
+   the user found this orange a little acidic and may ask to soften it, so every orange
+   below derives from these tokens). Cool neutrals replace the old cream: a white sidebar
+   and white sheets on a light grey ground, so panels and keys stand out without borders.
+   At night the same structure in charcoal. */
 :root {
   color-scheme: light;
   background: var(--content-paper);
@@ -51,89 +52,85 @@
   --text-reading: 1.0625rem;
   --text-section: 1.0625rem;
   --text-title: 1.625rem;
-  --paper: #f7f6f2;
-  --content-paper: #ffffff;
+  --paper: #ffffff;
+  --content-paper: #f5f6f8;
   --sheet: #ffffff;
-  --sheet-line: #e0e0dc;
-  --ink: #1d1d1b;
-  --muted: #66665f;
-  --quiet: #eeeeeb;
-  --option: #fafaf9;
-  --selected: #e9e9e5;
-  --line: #e6e6e2;
-  --border: #8a8a84;
-  --control-border: #e0e0dc;
-  --control-hover: #a9a9a3;
-  --action: #efbf24;
-  --action-hover: #dfaf16;
-  --tab-selected: #f3dfa0;
-  --tab-ink: #423818;
-  --button-text: #29250f;
-  --focus: #796016;
-  --success: #4d4b42;
+  --sheet-line: #dfe1e6;
+  --ink: #15161a;
+  --muted: #5f626b;
+  --quiet: #eff0f3;
+  --option: #ffffff;
+  --selected: #fdece2;
+  --line: #e4e6ea;
+  --border: #8a8d95;
+  --control-border: #dfe1e6;
+  --control-hover: #b9bcc4;
+  /* The app colour, a slightly softened orange, then a touch lighter (1 December 2026), and a soft tint of it for
+     the current place. Hover darkens it. */
+  --action: #f7813e;
+  --action-hover: #ee7431;
+  /* Its own darker line and the shadow tinted with it, for the soft depth of buttons. */
+  --action-line: #e9722f;
+  --action-shadow: rgb(176 74 20 / 0.32);
+  --tab-selected: #fdece2;
+  --tab-ink: #b4410c;
+  /* The current place in the navigation: a light tint of the orange, cleaner than the tab tint. */
+  --nav-selected: color-mix(in oklab, var(--action) 10%, #ffffff);
+  --button-text: #17130f;
+  --focus: #c95a1f;
+  --success: #4f5260;
   --error: #9b443c;
-  --mark: #ffe79a;
-  /* The accent inside icons: the marker on paper, the action yellow on dark, where the dark marker is only a text tint. */
-  --icon-mark: #ffe79a;
-  --mark-ink: #302b18;
+  --mark: #fde3d1;
+  /* The accent inside icons: the soft orange on paper, the app orange on dark. */
+  --icon-mark: #f8bf9c;
+  --mark-ink: #3b1e09;
   --removed: #8b5249;
-  --wave: #c3c3bc;
+  --wave: #c3c6cc;
   --row: transparent;
-  --row-hover: #f7f7f5;
+  --row-hover: #ffffff;
+  /* The soft shadow a card takes on hover. */
+  --card-shadow: rgb(20 22 26 / 0.22);
   --radius-control: 0.5rem;
   --radius-surface: 0.75rem;
+  --radius-panel: 1rem;
   --inset: clamp(1.25rem, 3vw, 2.5rem);
 }
 [data-theme='dark'] {
   color-scheme: dark;
-  --paper: #1a1a19;
-  --content-paper: #262625;
-  --sheet: #2e2e2d;
-  --sheet-line: #4a4946;
-  --ink: #eeece5;
-  --muted: #b9b5a9;
-  --quiet: #34332f;
-  --option: #2b2b2a;
-  --selected: #3f3e3a;
-  --line: #42413e;
-  --border: #8b8576;
-  --control-border: #4a4946;
-  --control-hover: #817e74;
-  --action: #edc343;
-  --action-hover: #f4d067;
-  /* A dimmed yellow surface reads as brown on charcoal; in the dark theme the yellow
-     moves into the glyph and the selected pill is only a warm lift. */
-  --tab-selected: #474539;
-  --tab-ink: #efc74a;
-  --button-text: #29250f;
-  --focus: #edc343;
-  --success: #d0c9b6;
+  --paper: #1c1e22;
+  --content-paper: #131417;
+  --sheet: #1f2125;
+  --sheet-line: #34373e;
+  --ink: #eceef2;
+  --muted: #a5a9b2;
+  --quiet: #2a2d33;
+  --option: #1f2125;
+  --selected: #3d2718;
+  --line: #2e3137;
+  --border: #80858f;
+  --control-border: #3a3e46;
+  --control-hover: #5f646e;
+  --action: #f59256;
+  --action-hover: #f7a06c;
+  --action-line: #f59256;
+  --action-shadow: rgb(0 0 0 / 0.5);
+  /* A dimmed orange surface reads as brown on charcoal, so at night the orange moves
+     into the glyph and the current place is only a warm lift. */
+  --tab-selected: #3a2a21;
+  --tab-ink: #f7a877;
+  --nav-selected: color-mix(in oklab, var(--action) 13%, #1c1e22);
+  --button-text: #17130f;
+  --focus: #f2945f;
+  --success: #c9ccd4;
   --error: #e4a394;
-  --mark: #65572c;
-  --icon-mark: #edc343;
-  --mark-ink: #fff0b4;
+  --mark: #66391b;
+  --icon-mark: #f59256;
+  --mark-ink: #ffe3cf;
   --removed: #d6a59b;
-  --wave: #827e72;
+  --wave: #6f747e;
   --row: transparent;
-  --row-hover: #2e2e2d;
-}
-/* The sidebar's own tones (on phones the header): warm by day, the deeper charcoal at night. */
-:root:not([data-theme='dark']) .sidebar {
-  --ink: #201f1c;
-  --muted: #6a6961;
-  --quiet: #edece6;
-  --option: #fbfaf7;
-  --selected: #eae8e0;
-  --line: #e6e4dd;
-  --border: #8b8a83;
-  --control-border: #e1ded6;
-  --control-hover: #aaa9a1;
-}
-[data-theme='dark'] .sidebar {
-  --quiet: #282826;
-  --line: #2e2d2b;
-  --selected: #33322f;
-  --control-border: #383733;
+  --row-hover: #1f2125;
+  --card-shadow: rgb(0 0 0 / 0.45);
 }
 * {
   box-sizing: border-box;

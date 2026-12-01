@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useStudyContext } from '../StudyContext';
 import { elapsed, addElapsed, formatMinutes } from '../domain/study';
-import { typeLabel } from '../domain/labels';
 import ExerciseReaction from './ExerciseReaction';
 
 export function Heading({ title, subtitle = undefined, dutch = false }) {
@@ -113,25 +112,33 @@ export function Clock({ timer, visible = false }) {
     </div>
   );
 }
-export function ExerciseHeader({ item, timer, questionId = null, tag = null, showClock = false }) {
-  const { state, t, name } = useStudyContext(),
-    type = typeLabel(item.taskType, state.settings.lang);
-  const subtitle =
-    (item.part === 'knm' ? 'KNM' : `${item.level} · ${name(item.part)}`) +
-    (type ? ` · ${type}` : '');
+// The task's title with, on the right, where the learner is in the set (when the caller
+// passes it), the clock of a practice test and the like/dislike buttons. The level, part and
+// task type are left out: the sidebar, the way back and the sheet's label already say them.
+export function ExerciseHeader({
+  item,
+  timer,
+  questionId = null,
+  showClock = false,
+  position = null,
+}: {
+  item;
+  timer;
+  questionId?: string | null;
+  showClock?: boolean;
+  position?: React.ReactNode;
+}) {
   return (
     <div className="exercise-heading">
       <Heading title={item.title} dutch />
-      <div className="exercise-meta">
-        <p>{subtitle + (tag ? ' · ' + tag : '')}</p>
-        <div className="exercise-tools">
-          <Clock timer={timer} visible={showClock} />
-          <ExerciseReaction
-            key={`${item.id}/${item.revision}/${questionId || ''}`}
-            item={item}
-            questionId={questionId}
-          />
-        </div>
+      <div className="exercise-tools">
+        {position}
+        <Clock timer={timer} visible={showClock} />
+        <ExerciseReaction
+          key={`${item.id}/${item.revision}/${questionId || ''}`}
+          item={item}
+          questionId={questionId}
+        />
       </div>
     </div>
   );

@@ -21,6 +21,7 @@ import {
   type WordGroup,
   type WordsPage,
 } from '../../domain/words';
+import { Tile } from '../home/Tiles';
 
 const dutch = { lang: 'nl', translate: 'no' } as const;
 
@@ -113,20 +114,26 @@ function ListLink({
   count = undefined,
   heading: Heading = 'h3',
   className = '',
+  tile = undefined,
 }: {
   slug: string;
   detail: React.ReactNode;
   count?: number;
   heading?: 'h2' | 'h3';
   className?: string;
+  tile?: string;
 }) {
   const { t } = useStudyContext(),
     group = groupBySlug(slug)!;
   return (
     <AppLink className={`words-group ${className}`} to={wordPath(slug)}>
-      <span className="words-icon" data-icon={slug}>
-        <WordIcon name={slug} />
-      </span>
+      {tile ? (
+        <Tile kind={tile} />
+      ) : (
+        <span className="words-icon" data-icon={slug}>
+          <WordIcon name={slug} />
+        </span>
+      )}
       <span className="words-group-copy">
         <Heading>{t(group.nl, group.en)}</Heading>
         <span className="words-group-detail">{detail}</span>
@@ -212,9 +219,7 @@ function WordIndex({ summaries, prefs }: { summaries: GroupSummary[]; prefs: Wor
         <>
           <div className="words-start">
             <AppLink className="words-group words-card words-practise" to={wordPath(PRACTICE)}>
-              <span className="words-icon" data-icon="practice">
-                <WordIcon name="practice" />
-              </span>
+              <Tile kind="practice" />
               <span className="words-group-copy">
                 <h2>{t('Oefenen', 'Practise')}</h2>
                 <span className="words-group-detail">
@@ -230,6 +235,7 @@ function WordIndex({ summaries, prefs }: { summaries: GroupSummary[]; prefs: Wor
               <ListLink
                 slug="top"
                 heading="h2"
+                tile="top"
                 className="words-card words-top"
                 detail={t(
                   `Begin hier: ${top.count} woorden`,
@@ -240,6 +246,7 @@ function WordIndex({ summaries, prefs }: { summaries: GroupSummary[]; prefs: Wor
             <ListLink
               slug={MY_LIST}
               heading="h2"
+              tile="mine"
               className="words-card words-mine"
               count={prefs.loaded && marked ? marked : undefined}
               detail={

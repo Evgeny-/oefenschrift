@@ -9,7 +9,7 @@ import { MAIN_PROFILE, activeProfile, profileSlot } from './domain/profiles';
 export function rememberPreferences(settings) {
   rememberCookie(PREFERENCES_COOKIE, settings);
 }
-function rememberCookie(name, value) {
+export function rememberCookie(name, value) {
   const encoded = encodeURIComponent(JSON.stringify(value));
   document.cookie = `${name}=${encoded}; Path=${cookiePath}; SameSite=Lax; Max-Age=31536000`;
   if (cookieValue(document.cookie, name) === encoded)

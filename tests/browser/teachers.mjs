@@ -133,6 +133,9 @@ async function rowButton(name, action) {
   await evaluate(`document.querySelector('[data-target]')?.removeAttribute('data-target');true`);
 }
 async function chooseLearner(name) {
+  // The menu hangs from the sticky sidebar; a page scrolled by an earlier click would move
+  // it under the pointer while click() scrolls the item into view, so start from the top.
+  await evaluate('window.scrollTo(0,0);new Promise(r=>setTimeout(r,100))');
   await click('.profile-trigger');
   await wait(`document.querySelector('.profile-menu')`);
   await evaluate(
@@ -177,7 +180,7 @@ try {
   await click('[data-set]');
   await wait(`document.querySelector('.answer-option input')`);
   await click('.answer-option input');
-  await click('.question .actions .primary');
+  await click('.answer-bar .primary');
   await wait(`document.querySelector('.answer-option input:disabled')`);
   await check(
     `Object.keys(${stored('oefenschrift.study.v2@' + bramId)}.active.checked).length===1&&!${stored('oefenschrift.study.v2')}?.active?.checked?.[Object.keys(${stored('oefenschrift.study.v2@' + bramId)}.active.checked)[0]]`,

@@ -237,7 +237,7 @@ try {
       await wait(`document.querySelector('.audio-player audio')?.readyState>=1`);
     }
     if (i) await click(`.question input[value="${q.answer}"]`);
-    await click('.question .primary');
+    await click('.answer-bar .primary');
     await wait(`document.querySelector('.answer-feedback.correct')`);
     if (i % 2 === 1)
       await check(
@@ -249,7 +249,7 @@ try {
         `!document.querySelector('.transcript')`,
         'Transcript stays hidden while a conversation question is unanswered',
       );
-    await click('.question .primary');
+    await click('.answer-bar .primary');
   }
   await wait(`document.querySelector('.result-total')`);
   await check(

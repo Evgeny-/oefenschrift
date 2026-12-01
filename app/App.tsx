@@ -2,7 +2,10 @@ import type { Exercise, PracticeSet as PracticeSetDefinition, ServiceStatus } fr
 import { LEVELS } from './types';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import useStudy, { rememberPreferences } from './useStudy';
+import useStudy, { rememberCookie, rememberPreferences } from './useStudy';
+import { START_COOKIE } from './domain/persistence';
+import { encodeStart, startView, type StartView } from './domain/start';
+import { readWordStats } from './components/words/useWordPrefs';
 import useProfiles from './useProfiles';
 import { MAIN_PROFILE } from './domain/profiles';
 import { Teachers, ProfileSwitcher } from './components/Teachers';
@@ -57,6 +60,7 @@ export default function App({
   services,
   renderedAt,
   words,
+  start: startHint = null,
 }: {
   catalogue: Exercise[];
   practiceSets: PracticeSetDefinition[];
@@ -64,6 +68,7 @@ export default function App({
   services: ServiceStatus;
   renderedAt: number;
   words?: WordsPage;
+  start?: StartView | null;
 }) {
   const location = useLocation(),
     navigate = useNavigate();
@@ -222,6 +227,29 @@ export default function App({
   useEffect(() => {
     if (study.ready) trackVisit(state.settings);
   }, [study.ready]);
+  // The start page this browser would show goes into a cookie whenever the learner moves to
+  // another page or leaves, so the next page load renders it on the server as it will be.
+  // Not on every change of progress: only the next full page load reads it.
+  const latestState = useRef(state);
+  latestState.current = state;
+  useEffect(() => {
+    if (!study.ready) return;
+    const write = () =>
+      rememberCookie(
+        START_COOKIE,
+        encodeStart(
+          startView(latestState.current, catalogue, practiceSets, readWordStats(study.profile)),
+        ),
+      );
+    const hidden = () => document.visibilityState === 'hidden' && write();
+    write();
+    window.addEventListener('pagehide', write);
+    document.addEventListener('visibilitychange', hidden);
+    return () => {
+      window.removeEventListener('pagehide', write);
+      document.removeEventListener('visibilitychange', hidden);
+    };
+  }, [study.ready, study.profile, location.pathname]);
   const opened = route.startsWith('exercise/')
     ? catalogue.find((i) => i.id === route.slice(9))
     : null;
@@ -332,8 +360,8 @@ export default function App({
       <Heading
         title={t('Geen actief proefexamen', 'No active practice test')}
         subtitle={t(
-          'Kies Proefexamen in het menu om te beginnen.',
-          'Choose Practice test in the menu to begin.',
+          'Kies een onderdeel in het menu om te oefenen.',
+          'Choose a subject in the menu to practise.',
         )}
       />
     )
@@ -375,6 +403,7 @@ export default function App({
         setting,
         pathIn,
         renderedAt,
+        startHint,
         api,
         refreshApi,
         catalogue,
@@ -445,7 +474,10 @@ export default function App({
               className="utility-nav"
               aria-label={t('Woorden, oefenen en voortgang', 'Words, practice and progress')}
             >
-              {['words', 'word-practice', 'mock', 'progress'].map((part) =>
+              {/* The practice test left the menu on 1 December 2026: it tests the level the
+                  learner already chose rather than finding one, so its page is reached only
+                  by a test still in progress or an old link. */}
+              {['words', 'word-practice', 'progress'].map((part) =>
                 part === 'word-practice' ? (
                   <AppLink
                     className="nav-link"

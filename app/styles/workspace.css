@@ -130,10 +130,32 @@ textarea:focus {
   align-items: center;
   gap: 0.25rem;
 }
-.record-button.recording {
-  background: var(--quiet);
-  border-color: var(--error);
-  color: var(--error);
+/* While recording, the button becomes the white secondary button saying Stop & transcribe,
+   its stop square in orange and breathing so the microphone is plainly live. Hover only
+   darkens its line, like any white button: it never turns orange again mid-recording. */
+.record-button.recording,
+.record-button.recording:hover:not(:disabled) {
+  border-color: var(--control-border);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(20 22 26 / 0.06),
+    0 4px 10px -8px var(--card-shadow);
+}
+.record-button.recording:hover:not(:disabled) {
+  border-color: var(--control-hover);
+  box-shadow:
+    0 2px 3px rgb(20 22 26 / 0.06),
+    0 10px 18px -12px var(--card-shadow);
+}
+.record-button.recording svg {
+  color: var(--action);
+  animation: recording-breathe 1.4s ease-in-out infinite;
+}
+@keyframes recording-breathe {
+  50% {
+    opacity: 0.35;
+  }
 }
 .recording-time {
   min-width: 4ch;
@@ -303,6 +325,10 @@ textarea:focus {
   transition:
     opacity 150ms ease,
     transform 150ms ease;
+  z-index: 40;
+}
+/* Popovers sit above the sticky answer bar (z-index 5). */
+.popover-positioner {
   z-index: 40;
 }
 .info-popup a {

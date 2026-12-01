@@ -184,7 +184,8 @@ try {
       `JSON.stringify([...document.querySelectorAll('.storage-table code')].map(el=>el.textContent))`,
     ),
   );
-  assert.equal(names.length, 10);
+  assert.equal(names.length, 11);
+  assert.ok(names.includes('oefenschrift_start'));
   assert.ok(names.includes('oefenschrift.volume'));
   assert.ok(names.includes('oefenschrift.profiles'));
   assert.ok(names.includes('oefenschrift.words.v1'));

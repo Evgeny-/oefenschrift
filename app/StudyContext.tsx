@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { ProfilesApi } from './useProfiles';
+import type { StartView } from './domain/start';
 import type { StudyState, Exercise, PracticeSet, ServiceStatus, Session, Language } from './types';
 export interface StudyContextValue {
   state: StudyState;
@@ -11,6 +12,8 @@ export interface StudyContextValue {
   updateSession: (fn: (session: Session) => Session) => void;
   saved: boolean;
   renderedAt: number;
+  // The start page this browser showed last (from a cookie), for the render before hydration.
+  startHint?: StartView | null;
   ready: boolean;
   api: ServiceStatus | null;
   // Marks a service unavailable at once when a call was refused (paused: re-reads

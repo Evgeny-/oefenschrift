@@ -4,7 +4,9 @@ import { withBase } from '../../domain/base';
 import type { WordEntry } from '../../domain/words';
 import {
   mergeCards,
+  practiceStats,
   rate,
+  today,
   readCards,
   type CardMode,
   type Cards,
@@ -66,6 +68,12 @@ function read(profile: string): WordPrefs {
   } catch {
     return defaults;
   }
+}
+// The words due today and the words ever practised, read straight from storage for the start
+// page's cookie (domain/start.ts).
+export function readWordStats(profile: string) {
+  const stats = practiceStats(mergeCards(allCards(read(profile))), today());
+  return { due: stats.due, practised: stats.practised };
 }
 // The server renders the defaults; the saved choices apply once the page has hydrated.
 export default function useWordPrefs(profile: string) {
