@@ -11,7 +11,7 @@ import path from 'node:path';
 import { loadFont, pathData, round } from './lib.mjs';
 const here = path.dirname(new URL(import.meta.url).pathname),
   root = path.resolve(here, '../..');
-const WORDS = ['Hallo!', 'Hoi!', 'de', 'fiets', 'huis', 'werken', 'eten', 'gaan'];
+const WORDS = ['Hallo!', 'Hoi!', 'de', 'fiets', 'huis', 'werken', 'eten', 'gaan', 'abc'];
 const font = await loadFont('Nunito', 800);
 const entries = WORDS.map((word) => {
   const glyphs = font.getPath(word, 0, 0, 100);

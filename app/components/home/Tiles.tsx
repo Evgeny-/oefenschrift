@@ -204,12 +204,22 @@ const drawings: Record<string, React.ReactNode> = {
   ),
   class: (
     <>
-      <circle cx="58" cy="78" r="20" fill="#fff" />
-      <path d="M22 160 a36 36 0 0 1 72 0 Z" fill="#fff" />
-      <circle cx="142" cy="78" r="20" fill={INK} />
-      <path d="M106 160 a36 36 0 0 1 72 0 Z" fill={INK} />
-      <circle cx="100" cy="110" r="22" fill="var(--li)" />
-      <path d="M58 206 a42 42 0 0 1 84 0 Z" fill="var(--li)" />
+      <path
+        d="M72 140 L52 200 M128 140 L148 200"
+        stroke={INK}
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <rect x="26" y="30" width="148" height="106" rx="10" fill="#fff" />
+      <Word text="abc" x={100} y={96} size={46} fill={INK} />
+      <path
+        d="M58 114 c10 -6 20 6 30 0 s20 -6 30 0 s16 6 24 0"
+        fill="none"
+        stroke="var(--sh)"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <rect x="18" y="134" width="164" height="12" rx="6" fill={INK} />
     </>
   ),
   mine: (
