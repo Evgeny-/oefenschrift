@@ -20,19 +20,8 @@ export default function Home() {
   const [search] = useSearchParams();
   // Keep the local preview link usable even after finishing exercises.
   const previewSample = import.meta.env.DEV && search.has('sample');
-  const {
-      state,
-      t,
-      name,
-      catalogue,
-      practiceSets,
-      startSet,
-      open,
-      ready,
-      startHint,
-      renderedAt,
-      profile,
-    } = useStudyContext(),
+  const { state, t, name, catalogue, practiceSets, startSet, open, ready, startHint, profile } =
+      useStudyContext(),
     lang = state.settings.lang,
     level = state.settings.level;
   const words = useWordPrefs(profile),
@@ -54,24 +43,12 @@ export default function Home() {
     panel = view.panel,
     target = panel?.kind === 'set' ? practiceSets.find((set) => set.id === panel.set) : null;
   const creator = site.creator?.name ? site.creator : null;
-  // The day in the learner's own zone once hydrated; before that the server's (Amsterdam),
-  // which is the same for nearly every learner of a Dutch integration course.
-  const dateLine = new Intl.DateTimeFormat(lang === 'nl' ? 'nl-NL' : 'en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    ...(ready ? {} : { timeZone: 'Europe/Amsterdam' }),
-  }).format(ready ? new Date() : new Date(renderedAt));
   return (
     <div className={returning ? 'home home--returning' : 'home'}>
       {returning ? (
         <>
           <div className="home-head">
             <div>
-              <p className="home-date">
-                {`${dateLine.charAt(0).toUpperCase()}${dateLine.slice(1)} · `}
-                {level}
-              </p>
               <h1 tabIndex={-1}>{t('Verder waar je was', 'Pick up where you left off')}</h1>
             </div>
             {view.offerCheck && (
