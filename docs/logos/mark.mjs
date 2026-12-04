@@ -99,7 +99,7 @@ execFileSync('npx', ['prettier', '--write', file], { cwd: root, stdio: 'ignore' 
 // whose launcher cuts it to a circle or squircle with the bubble inside the safe circle.
 const INK = '#221f1a',
   // The app orange since 1 December 2026 (--action in base.css); the yellow #efbf24 before.
-  ACCENT = '#f7813e',
+  ACCENT = '#e9672b',
   RADIUS = 0.22,
   BARE = 88,
   TILE = 110,
