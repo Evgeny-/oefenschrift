@@ -133,7 +133,8 @@
    on a white pill (1 December 2026: the orange level shouted, language and theme were pale).
    The level's choice keeps a touch of the app colour in its label. */
 #level-control .segment[data-checked] {
-  color: var(--level-ink);
+  color: var(--ink);
+  font-weight: 600;
 }
 .sidebar > nav,
 .nav-strip > nav {
@@ -167,12 +168,12 @@
   color: var(--ink);
 }
 .nav-link:hover {
-  background: var(--quiet);
+  background: var(--nav-hover);
 }
-/* The current place is the one tinted pill in the sidebar: the label in ink and only the icon
-   in orange. Darker orange text on the peach tint read as brown (1 December 2026). */
+/* The current place is a grey pill with its label in ink and only its icon in the app
+   orange, the logo's colour: no peach tint (it read as pink) and no second orange. */
 .nav-link[aria-current='page'] {
-  background: var(--nav-selected);
+  background: var(--quiet);
   color: var(--ink);
   font-weight: 600;
 }
@@ -182,8 +183,8 @@
   margin-left: 0.125rem;
   padding: 0.0625rem 0.4375rem;
   border-radius: 999px;
-  background: var(--tab-selected);
-  color: var(--tab-ink);
+  background: var(--quiet);
+  color: var(--muted);
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.4;
