@@ -128,4 +128,4 @@ Onderdelen are five white cards in a row (three below 64rem, rows on a phone), e
 
 4 December 2026, evening: the night theme uses the same orange `#e9672b` (hover `#ef7438`) with white button text, instead of the lighter `#f59256` with dark text; the "oe" in the logo and site icons is white on the orange in both themes, matching the buttons.
 
-4 December 2026, sidebar: by day the level switch has no grey track and its choice sits on the same grey pill (`--quiet`) as the current page, since the white pill on a track looked foreign in the white sidebar (the night theme keeps the track); no rule between KNM and Words, only space; "Nieuw" is the word in the app orange at 0.75rem bold, without a pill.
+4 December 2026, sidebar: the level switch keeps its grey track and white pill (a trackless grey pill was tried and looked worse); no rule between KNM and Words, only space; "Nieuw" is the word in the app orange at 0.75rem bold, without a pill.

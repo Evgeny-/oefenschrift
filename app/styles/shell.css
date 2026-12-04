@@ -126,26 +126,12 @@
   padding-right: 0;
   font-weight: 600;
 }
-/* The level's choice is ink like every switch. By day it has no track and sits on the same
-   grey pill as the current page below it, since a grey track with a white pill looked foreign
-   in the white sidebar (4 December 2026); at night the track stays. */
+/* Every setting, the level included, is the same quiet switch: a grey track with the choice
+   on a white pill, its label in ink (4 December 2026: a trackless grey pill by day looked
+   worse, so the track came back). */
 #level-control .segment[data-checked] {
   color: var(--ink);
   font-weight: 600;
-}
-:root:not([data-theme='dark']) .sidebar #level-control .segments {
-  background: none;
-  padding-left: 0;
-  padding-right: 0;
-}
-:root:not([data-theme='dark']) .sidebar #level-control .selection-indicator,
-:root:not([data-theme='dark'])
-  .sidebar
-  #level-control
-  .segments:not([data-positioned])
-  .segment[data-checked] {
-  background: var(--quiet);
-  box-shadow: none;
 }
 .sidebar > nav,
 .nav-strip > nav {
