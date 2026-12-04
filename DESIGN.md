@@ -129,3 +129,5 @@ Onderdelen are five white cards in a row (three below 64rem, rows on a phone), e
 4 December 2026, evening: the night theme uses the same orange `#e9672b` (hover `#ef7438`) with white button text, instead of the lighter `#f59256` with dark text; the "oe" in the logo and site icons is white on the orange in both themes, matching the buttons.
 
 4 December 2026, sidebar: the level switch keeps its grey track and white pill (a trackless grey pill was tried and looked worse); no rule between KNM and Words, only space; "Nieuw" is the word in the app orange at 0.75rem bold, without a pill.
+
+4 December 2026, pictures: the 712 exercise pictures were recoloured in place by docs/logos/recolour-pictures.py instead of being redrawn: cream grounds became near-neutral, pale yellow surfaces lost most of their colour and mustard turned a muted amber; pictures whose texts name a yellow thing got the yellow rules at 35%. The manifest's file_sha256 was refreshed and those entries carry `recoloured: 2026-12-04`.
