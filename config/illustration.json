@@ -10,12 +10,13 @@
     "sequence": "1024x640",
     "still": "1024x640"
   },
-  "stylePrefix": "Minimal flat illustration made of a few simple shapes: no outlines, no texture, no background objects. Palette: warm off-white paper, charcoal grey, mustard yellow, plus one or two muted colours used sparingly (dusty blue, sage green, soft terracotta). Large empty space, deliberately low detail, friendly and calm, everyday Netherlands. No text, no captions, no logos.",
+  "stylePrefix": "Minimal flat illustration made of a few simple shapes: no outlines, no texture, no background objects. Palette: clean white background, charcoal grey, soft apricot orange, plus one or two muted colours (dusty blue, sage green, soft terracotta). Large empty space, deliberately low detail, friendly and calm, everyday Netherlands. No text, no captions, no logos.",
   "palette": {
-    "paper": "#fbfaf7",
+    "paper": "#fbfbfb",
     "ink": "#292824",
-    "accent": "#efbf24",
+    "accent": "#dd9b6b",
     "grey": "#6b6961",
+    "lightGrey": "#eff0f3",
     "blue": "#7d93a8",
     "green": "#8a9a7b",
     "terracotta": "#c0775e"
@@ -44,7 +45,7 @@
     "Sabrina": "woman in her thirties, long dark hair, green jumper",
     "Hasan": "man in his fifties, grey moustache, brown cap"
   },
-  "sketchPrefix": "Very simple line drawing with few thin lines, like a quick pen sketch in a notebook: only the essential people and objects, no background, no shading, no texture, soft slightly uneven pen line, large empty warm off-white space; mustard yellow used on exactly one object per panel. Deliberately low detail. No text, no captions, no logos.",
+  "sketchPrefix": "Very simple line drawing with few thin lines, like a quick pen sketch in a notebook: only the essential people and objects, no background, no shading, no texture, soft slightly uneven pen line, large empty white space; soft apricot orange used on exactly one object per panel. Deliberately low detail. No text, no captions, no logos.",
   "sketchPrefixUse": "optional alternative for picture notes in writing tasks, if chosen",
   "qualityNote": "For this flat style, low quality is indistinguishable from medium at display size and costs about a third (171 output tokens for 816x816, 107 for 1024x640 on 10 September 2026).",
   "sizeNote": "The API refuses anything under 655,360 pixels (640x640 was rejected); 816x816 and 1024x640 are the smallest practical sizes. Images are shown at about 500-600 px wide, so nothing larger is needed.",
@@ -78,5 +79,6 @@
     "styleTo": "Plain light background, deliberately low detail, friendly and calm,",
     "framing": "Framing: a medium shot; the main people and the objects that matter are large and fill most of the frame. Everything is flat and equally sharp: no depth of field, no blur, no objects in the foreground.",
     "note": "Free local generation requested by the user on 5 November 2026: Z-Image Turbo, 4-bit, through mflux on the coordinator's Mac (about 50 s per 1024x640 picture). A trial on four existing A2 briefs kept the house style; with the bare prefix the people came out tiny and an excluded clock was drawn, so the local prompt puts the scene first, drops exclusion sentences and adds the framing line; an earlier framing line still let the model blur foreground objects, the final one asks for everything flat and equally sharp. `--engine api` keeps the paid model as a fallback for a picture that fails review twice. See docs/research/local-image-model-2026-11-05.md."
-  }
+  },
+  "paletteNote": "4 December 2026: the site moved to white, cool greys and orange #e9672b, so warm off-white paper and mustard yellow (#efbf24) left the prefix for a white background and soft apricot orange; the 712 existing pictures were recoloured to match by docs/logos/recolour-pictures.py (mustard became about #dd9b6b). Changing the prefix changes only new pictures' file tokens: illustrate.ts draws only images without a file or listed for redo."
 }
