@@ -127,3 +127,5 @@ Onderdelen are five white cards in a row (three below 64rem, rows on a phone), e
 4 December 2026, later: the orange is deeper, `#e9672b` (hover `#dc5b20`, edge `#d85c21`), and buttons on it carry white text in the light theme (dark text on orange looked "orange-black"); icons, About diagrams and og.png follow. The start page header keeps a minimum height, so the level check button appearing at A2 and B1 (not A1) no longer moves the page; the heading is 1.75rem and the continue card's title 1.25rem.
 
 4 December 2026, evening: the night theme uses the same orange `#e9672b` (hover `#ef7438`) with white button text, instead of the lighter `#f59256` with dark text; the "oe" in the logo and site icons is white on the orange in both themes, matching the buttons.
+
+4 December 2026, sidebar: by day the level switch has no grey track and its choice sits on the same grey pill (`--quiet`) as the current page, since the white pill on a track looked foreign in the white sidebar (the night theme keeps the track); no rule between KNM and Words, only space; "Nieuw" is the word in the app orange at 0.75rem bold, without a pill.

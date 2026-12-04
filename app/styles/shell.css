@@ -126,22 +126,35 @@
   padding-right: 0;
   font-weight: 600;
 }
-/* Every setting, the level included, is the same quiet switch: a grey track with the choice
-   on a white pill (1 December 2026: the orange level shouted, language and theme were pale).
-   The level's choice keeps a touch of the app colour in its label. */
+/* The level's choice is ink like every switch. By day it has no track and sits on the same
+   grey pill as the current page below it, since a grey track with a white pill looked foreign
+   in the white sidebar (4 December 2026); at night the track stays. */
 #level-control .segment[data-checked] {
   color: var(--ink);
   font-weight: 600;
+}
+:root:not([data-theme='dark']) .sidebar #level-control .segments {
+  background: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+:root:not([data-theme='dark']) .sidebar #level-control .selection-indicator,
+:root:not([data-theme='dark'])
+  .sidebar
+  #level-control
+  .segments:not([data-positioned])
+  .segment[data-checked] {
+  background: var(--quiet);
+  box-shadow: none;
 }
 .sidebar > nav,
 .nav-strip > nav {
   display: grid;
   gap: 0.125rem;
 }
+/* Space, not a rule, sets words, practice and progress apart from the subjects. */
 .utility-nav {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+  margin-top: 1.75rem;
 }
 .nav-link {
   display: flex;
@@ -174,16 +187,13 @@
   color: var(--ink);
   font-weight: 600;
 }
-/* A new section: a small pill in the soft tint just after the label; quiet, since the orange
-   at full strength shouted (1 December 2026). */
+/* A new section: the word in the app orange just after the label, with no pill: a solid
+   orange pill shouted (1 December 2026) and a grey one looked dull (4 December 2026). */
 .nav-new {
   margin-left: 0.125rem;
-  padding: 0.0625rem 0.4375rem;
-  border-radius: 999px;
-  background: var(--quiet);
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 600;
+  color: var(--action);
+  font-size: 0.75rem;
+  font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0.02em;
 }

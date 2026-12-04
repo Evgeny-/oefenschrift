@@ -155,8 +155,8 @@ try {
     'Round selectors have no outer or inner borders',
   );
   await check(
-    `getComputedStyle(document.querySelector('#level-control .selection-indicator')).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(document.querySelector('#theme-control .selection-indicator')).backgroundColor==='rgb(255, 255, 255)'`,
-    'The level is filled with the app orange; other settings use the soft orange pill',
+    `getComputedStyle(document.querySelector('#level-control .selection-indicator')).backgroundColor==='rgb(239, 240, 243)'&&getComputedStyle(document.querySelector('#theme-control .selection-indicator')).backgroundColor==='rgb(255, 255, 255)'`,
+    'By day the level sits on the grey pill of the current page; other settings on a white pill',
   );
   await check(
     `Array.from(document.querySelectorAll('.segments .language-flag')).every(flag=>{const p=flag.parentElement.getBoundingClientRect(),r=flag.getBoundingClientRect(),i=flag.closest('.segments').querySelector('.selection-indicator').getBoundingClientRect();return Math.abs((p.x+p.width/2)-(r.x+r.width/2))<.1&&Math.abs((p.y+p.height/2)-(r.y+r.height/2))<.1&&(!flag.parentElement.hasAttribute('data-checked')||Math.abs((i.x+i.width/2)-(r.x+r.width/2))<.1)})`,
