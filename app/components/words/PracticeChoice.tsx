@@ -88,11 +88,7 @@ function PoolLink({
         <Tile kind={tile} />
       ) : (
         <span className="words-icon" data-icon={to}>
-          {(LEVEL_POOLS as readonly string[]).includes(to) ? (
-            <span className="words-level">{to.toUpperCase()}</span>
-          ) : (
-            <WordIcon name={icon} />
-          )}
+          <WordIcon name={icon} />
         </span>
       )}
       <span className="words-group-copy">

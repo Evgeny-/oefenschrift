@@ -99,8 +99,7 @@
 .words-group .entry-chevron {
   grid-column: 4;
 }
-/* Every list has its line icon in front, like the start page rows; the cards carry it on a
-   small tile in the start page's subject colours. */
+/* List icons use the same tile geometry across the index and practice page. */
 .words-icon {
   display: flex;
   justify-content: center;
@@ -113,23 +112,6 @@
 }
 .words-group:hover .word-icon {
   opacity: 1;
-}
-/* The level pools show their level in letters, as the level control does. */
-.words-level {
-  display: grid;
-  place-items: center;
-  min-width: 1.75rem;
-  height: 1.375rem;
-  border: 1px solid var(--control-border);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: color var(--motion);
-}
-.words-group:hover .words-level {
-  color: var(--ink);
 }
 .words-card {
   /* Practice, the main way in, wears the app's soft orange; the other cards keep their own. */
@@ -198,12 +180,6 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 0.875rem;
-}
-.words-card .subject-tile svg {
-  right: -0.3rem;
-  bottom: -0.3rem;
-  width: 3.875rem;
-  height: 3.875rem;
 }
 /* Three cards side by side are narrow, so each stacks: the tile with any count and the
    chevron on top, then the name and its short line across the whole card. */
@@ -274,7 +250,7 @@
 .words-groups .words-group:hover {
   background: color-mix(in oklab, var(--quiet) 70%, var(--sheet));
 }
-/* Each list's line icon sits on a small square tinted with one of the tile colours, in turn,
+/* Each list's icon sits on a small square tinted with one of the tile colours, in turn,
    so a section reads as a set of places rather than grey rows. */
 .words-groups li {
   --hue: #3156e6;
@@ -305,9 +281,10 @@
 .words-groups .words-icon .word-icon {
   opacity: 1;
 }
-.words-groups .words-level {
-  border: 0;
-  color: inherit;
+.words-groups .word-list-pin {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* The hundreds of a long list: underlined like the catalogue filters, each label keeping

@@ -7,7 +7,7 @@ import { logo } from './logo';
 // instance is alive after the click plays the motion, each at most once per click.
 let clickedAt = 0;
 // The sidebar wordmark: the Oefenschrift mark as inline SVG, so the name follows the theme,
-// the bubble follows --action and its "oe" stays dark. It links to the start page, and a
+// the bubble follows --action and its "oe" stays white. It links to the start page, and a
 // click makes the bubble speak — it pops from the tip of its tail and settles while the "oe"
 // is said: the svg is remounted with a new key so the CSS animation restarts every time,
 // never on load or hover.

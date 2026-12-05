@@ -4,7 +4,7 @@ Free, independent practice for the Dutch **inburgering** exams: reading, listeni
 
 **Live:** [oefenschrift.nl](https://oefenschrift.nl/)
 
-![The Dutch start page with illustrated cards for reading, listening, writing, speaking and KNM](docs/screenshots/home.png)
+![The Dutch start page with cards for reading, listening, writing, speaking, KNM and the word lists](docs/screenshots/home.png)
 
 ## What you get
 

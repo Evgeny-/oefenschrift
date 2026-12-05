@@ -131,3 +131,13 @@ Onderdelen are five white cards in a row (three below 64rem, rows on a phone), e
 4 December 2026, sidebar: the level switch keeps its grey track and white pill (a trackless grey pill was tried and looked worse); no rule between KNM and Words, only space; "Nieuw" is the word in the app orange at 0.75rem bold, without a pill.
 
 4 December 2026, pictures: the 712 exercise pictures were recoloured in place by docs/logos/recolour-pictures.py instead of being redrawn: cream grounds became near-neutral, pale yellow surfaces lost most of their colour and mustard turned a muted amber; pictures whose texts name a yellow thing got the yellow rules at 35%. The manifest's file_sha256 was refreshed and those entries carry `recoloured: 2026-12-04`.
+
+5 December 2026, card icons. Evgeny chose the enamel pins after comparing them with cut paper in the real site. The pins use a narrow brass rim and muted enamel on the existing tile colours. Cards use 256px transparent WebP crops. The word kinds and themes use simpler 128px pins fitted to the 40px tiles on the index and practice page. Exact prompts and instructions for making more are in [Icon generation](docs/icon-generation.md).
+
+The three feature headings under “What you'll find here” use small enamel pins beside the text. A heart marks free access. A speech balloon stands for feedback, and a checked sheet marks the tasks.
+
+The vocabulary practice lists show A1, A2 and B1 on enamel pins inside the existing tiles. The B2 image is available for future use.
+
+The sidebar wordmark's speech bubble has a thin brass-coloured rim and a short inner highlight. These details sit inside the animated SVG group with the orange bubble and the white letters.
+
+The sidebar navigation icons use inline SVG paths in the existing 16px slots. Subject colours follow the cards, with coral for listening and pink for speaking. Words uses amber Aa lettering. The paths reuse the section animations and use a lighter contour in the dark theme. New and Nieuw sit on a compact coral tag with a pointed end.

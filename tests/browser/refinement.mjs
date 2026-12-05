@@ -125,7 +125,7 @@ try {
   await evaluate(
     `localStorage.setItem('oefenschrift.study.v2',JSON.stringify({version:2,settings:{lang:'en',level:'A2',theme:'light',clock:false},records:{},drafts:{},reviews:{},active:null}));document.cookie='oefenschrift_preferences='+encodeURIComponent(JSON.stringify({lang:'en',level:'A2',theme:'light',clock:false}))+'; Path=/';true;`,
   );
-  await navigate('/listening');
+  await navigate('/en/listening');
   await evaluate('document.fonts.ready.then(()=>true)');
   await check(
     `document.querySelectorAll('[data-set]').length===${sets.filter((s) => s.level === 'A2' && s.part === 'listening').length}&&!document.querySelector('[data-item]')`,

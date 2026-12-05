@@ -1,10 +1,56 @@
 import React from 'react';
+import { mediaUrl } from '../../domain/base';
 import { ICONS } from './lucide-icons';
 
-// One icon per list on the index and the practice page, so each row reads as a place to go,
-// and one per answer on a practice card. Lucide icons (see lucide-icons.ts), drawn at the
-// navigation's 1.5 stroke with round caps and joins.
+const wordListPins = new Set([
+  'a1',
+  'a2',
+  'b1',
+  'b2',
+  'regular-verbs',
+  'irregular-verbs',
+  'nouns',
+  'adjectives',
+  'adverbs',
+  'small-words',
+  'prepositions',
+  'conjunctions',
+  'pronouns',
+  'question-words',
+  'numbers',
+  'time',
+  'greetings',
+  'housing',
+  'work',
+  'health',
+  'municipality',
+  'shopping',
+  'transport',
+  'school',
+  'family',
+  'food',
+  'free-time',
+]);
+
 export function WordIcon({ name, size = 20 }: { name: string; size?: number }) {
+  const pin = wordListPins.has(name)
+    ? `word-list-icons/${name}.webp`
+    : name === 'top'
+      ? 'card-icons/top.webp'
+      : undefined;
+  if (pin) {
+    return (
+      <img
+        className="word-list-pin"
+        src={mediaUrl(`images/${pin}?v=2`)}
+        alt=""
+        width={size}
+        height={size}
+        draggable={false}
+      />
+    );
+  }
+
   const nodes = ICONS[name];
   return nodes ? (
     <svg

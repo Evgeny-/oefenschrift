@@ -96,12 +96,6 @@
   height: 6.5rem;
   border-radius: 1rem;
 }
-.today-continue > .today-tile svg {
-  width: 6.75rem;
-  height: 6.75rem;
-  right: -0.375rem;
-  bottom: -0.375rem;
-}
 .today-segments {
   display: flex;
   gap: 0.375rem;
@@ -170,10 +164,6 @@
   height: 5.5rem;
   transform: rotate(3deg);
 }
-.today-words .today-tile svg {
-  width: 6rem;
-  height: 6rem;
-}
 .today-words .secondary {
   align-self: flex-start;
   margin-top: auto;
@@ -213,12 +203,6 @@
     height: 4.5rem;
     border-radius: 0.875rem;
   }
-  .today-continue > .today-tile svg {
-    width: 4.75rem;
-    height: 4.75rem;
-    right: -0.375rem;
-    bottom: -0.375rem;
-  }
   .today-continue .primary {
     flex: 1;
   }
@@ -229,10 +213,6 @@
   .today-words .today-tile {
     width: 3.5rem;
     height: 3.5rem;
-  }
-  .today-words .today-tile svg {
-    width: 3.75rem;
-    height: 3.75rem;
   }
 }
 .home-section {
@@ -298,11 +278,8 @@
 }
 .reason-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -0.06em;
-  color: var(--ink);
-  overflow: visible;
+  width: 1.4375rem;
+  height: 1.4375rem;
 }
 .home-why p {
   max-width: 26rem;
@@ -315,8 +292,6 @@
    Artwork is decorative; names and counts stay live text and the whole card is one link. */
 .subject-tile {
   --c: #6e8ae4;
-  --sh: color-mix(in oklab, var(--c) 72%, #000);
-  --li: color-mix(in oklab, var(--c) 40%, #fff);
   position: relative;
   display: block;
   flex: none;
@@ -326,12 +301,10 @@
   border-radius: 1rem;
   background: var(--c);
 }
-.subject-tile svg {
-  position: absolute;
-  right: -0.375rem;
-  bottom: -0.375rem;
-  width: 4.375rem;
-  height: 4.375rem;
+.subject-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 /* The drawings and the rings repeat what the card's text says, so a selection skips them. */
 .subject-tile,
@@ -351,30 +324,23 @@
 .subject-tile--knm {
   --c: #a493e6;
 }
-/* The word tiles are pale, so a shade mixed with black would turn grey: they name a clear
-   mid-tone of their own for the accents instead. */
 .subject-tile--practice {
   --c: #fde0ec;
-  --sh: #e2709f;
 }
 .subject-tile--top {
   --c: #e1e7ff;
-  --sh: #5b73e6;
 }
 .subject-tile--themes {
   --c: #d8f1e5;
-  --sh: #2e9c6a;
 }
 .subject-tile--class {
   --c: #66b2a8;
 }
 .subject-tile--mine {
   --c: #ece5ff;
-  --sh: #7d5be8;
 }
 .subject-tile--again {
   --c: #ffe5dc;
-  --sh: #e2553a;
 }
 .home-subjects,
 .home-words {
@@ -584,12 +550,6 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 0.75rem;
-  }
-  .home-subject .subject-tile svg {
-    width: 3.125rem;
-    height: 3.125rem;
-    right: -0.25rem;
-    bottom: -0.25rem;
   }
   .home-subject h3 {
     grid-column: 2;

@@ -173,15 +173,21 @@
   color: var(--ink);
   font-weight: 600;
 }
-/* A new section: the word in the app orange just after the label, with no pill: a solid
-   orange pill shouted (1 December 2026) and a grey one looked dull (4 December 2026). */
 .nav-new {
-  margin-left: 0.125rem;
-  color: var(--action);
-  font-size: 0.75rem;
+  flex: none;
+  margin-inline-start: -0.1875rem;
+  padding: 0.0625rem 0.4375rem 0.0625rem 0.3125rem;
+  border-radius: 0.1875rem 0 0 0.1875rem;
+  clip-path: polygon(0 0, calc(100% - 0.25rem) 0, 100% 50%, calc(100% - 0.25rem) 100%, 0 100%);
+  background: #ffd1cd;
+  color: #842828;
+  font-size: 0.625rem;
   font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+[data-theme='dark'] .nav-new {
+  background: #733743;
+  color: #ffe8e5;
 }
 /* Reserve the bold width in advance, so the current link changes weight without moving its neighbours. */
 .nav-label {
@@ -198,6 +204,12 @@
   flex: none;
   color: var(--muted);
   overflow: visible;
+}
+.sidebar-icon {
+  --sidebar-icon-outline: #20365a;
+}
+[data-theme='dark'] .sidebar-icon {
+  --sidebar-icon-outline: #829bc0;
 }
 .nav-icon * {
   transform-box: view-box;
@@ -240,6 +252,9 @@
 .nav-icon[data-animate] .sails {
   transform-origin: 12px 9px;
   animation: icon-turn 900ms cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.sidebar-icon[data-animate] .sails {
+  transform-origin: 12px 9.6px;
 }
 .nav-icon[data-animate] .hand {
   transform-origin: 12px 13px;

@@ -463,7 +463,7 @@ export default function App({
                   to={part}
                   aria-current={page === part ? 'page' : undefined}
                 >
-                  <NavIcon part={part} motion={motion} />
+                  <NavIcon part={part} motion={motion} sidebar />
                   <span className="nav-label" data-label={name(part)}>
                     {name(part)}
                   </span>
@@ -487,7 +487,7 @@ export default function App({
                     search={practiceSearch('mix', MY_PRACTICE)}
                     aria-current={myPractice ? 'page' : undefined}
                   >
-                    <NavIcon part={part} />
+                    <NavIcon part={part} sidebar />
                     <span className="nav-label" data-label={t('Woorden oefenen', 'Practise words')}>
                       {t('Woorden oefenen', 'Practise words')}
                     </span>
@@ -500,7 +500,7 @@ export default function App({
                     to={part}
                     aria-current={page === part && !myPractice ? 'page' : undefined}
                   >
-                    <NavIcon part={part} motion={motion} />
+                    <NavIcon part={part} motion={motion} sidebar />
                     <span className="nav-label" data-label={name(part)}>
                       {name(part)}
                     </span>

@@ -8,6 +8,7 @@ import { useStudyContext } from '../StudyContext';
 import { mediaUrl, withBase } from '../domain/base';
 import { routePath } from '../domain/routes';
 import { useAudioVolume } from '../useVolume';
+import { sidebarGlyphs } from './sidebarGlyphs';
 
 export function Segments({
   label,
@@ -191,10 +192,8 @@ export function LanguageFlag({ language }) {
     </svg>
   );
 }
-// Single-weight glyphs beside the navigation labels. Each carries one small motion
-// that plays when its section becomes current (see the nav-icon rules in styles.css).
-// Drawn in the site's rounded shape language: rounded corners, pill cups, a pen with a
-// round back, a mill with a rounded foot. The animated parts keep their class names.
+// Single-weight glyphs for subject labels in the content. Their animated parts
+// share class names with the filled sidebar glyphs.
 const navGlyphs = {
   reading: (
     <>
@@ -286,20 +285,21 @@ const navGlyphs = {
 };
 // `motion` names the section the learner just navigated to; a new count remounts
 // that icon so its CSS animation plays again on the next navigation.
-export function NavIcon({ part, motion = undefined, size = 16 }) {
-  const glyph = navGlyphs[part],
-    animate = motion?.part === part;
+export function NavIcon({ part, motion = undefined, size = 16, sidebar = false }) {
+  const filled = sidebar ? sidebarGlyphs[part] : undefined;
+  const glyph = filled || navGlyphs[part];
+  const animate = motion?.part === part;
   return glyph ? (
     <svg
       key={animate ? motion.count : 0}
-      className={`nav-icon icon-${part}`}
+      className={`nav-icon icon-${part}${filled ? ' sidebar-icon' : ''}`}
       data-animate={animate || undefined}
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
+      stroke={filled ? 'var(--sidebar-icon-outline)' : 'currentColor'}
+      strokeWidth={filled ? 1.65 : 1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -422,47 +422,16 @@ export function Chevron() {
     </svg>
   );
 }
-// The three reasons on the start page, in the rounded shape language of the site
-// (rounded rectangles, round caps) and each with one element in the evidence marker:
-// a heart, an exam sheet with the chosen option marked, and a speech bubble with a
-// marker line for feedback.
-const reasonGlyphs = {
-  exam: (
-    <>
-      <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
-      <rect x="8" y="7.25" width="8" height="3.5" rx="1.75" fill="var(--icon-mark)" stroke="none" />
-      <path d="M8.5 14h7M8.5 17h4.5" />
-    </>
-  ),
-  free: (
-    <path
-      d="M12 18.75c-.4 0-7.5-4.3-7.5-9.4 0-2.4 1.9-4.1 4.1-4.1 1.5 0 2.7.8 3.4 2 .7-1.2 1.9-2 3.4-2 2.2 0 4.1 1.7 4.1 4.1 0 5.1-7.1 9.4-7.5 9.4z"
-      fill="var(--icon-mark)"
-    />
-  ),
-  feedback: (
-    <>
-      <path d="M6 4.5h12a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-6.2L8 19.7v-3.2H6A2.5 2.5 0 0 1 3.5 14V7A2.5 2.5 0 0 1 6 4.5z" />
-      <rect x="7" y="9.25" width="8" height="2.5" rx="1.25" fill="var(--icon-mark)" stroke="none" />
-    </>
-  ),
-};
-export function ReasonIcon({ kind }) {
+export function ReasonIcon({ kind }: { kind: 'free' | 'feedback' | 'exam' }) {
   return (
-    <svg
-      className={`reason-icon reason-${kind}`}
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {reasonGlyphs[kind]}
-    </svg>
+    <img
+      className="reason-icon"
+      src={mediaUrl(`images/card-icons/reason-${kind}.webp`)}
+      width="128"
+      height="128"
+      alt=""
+      draggable={false}
+    />
   );
 }
 
