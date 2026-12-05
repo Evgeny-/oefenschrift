@@ -297,13 +297,15 @@ export default function App({
       route === 'check' && state.settings.level !== 'A1' ? checkInProgress(state) : null;
   // Icon motion follows a real section change, never the initial page load.
   useDisclosureMotion();
+  // My practice lives under the words page but has its own sidebar link and icon.
+  const navPart = myPractice ? 'word-practice' : page;
   const [motion, setMotion] = useState<{ part: string; count: number } | null>(null),
-    lastPage = useRef(page);
+    lastPage = useRef(navPart);
   useEffect(() => {
-    if (lastPage.current === page) return;
-    lastPage.current = page;
-    setMotion((m) => ({ part: page, count: (m?.count || 0) + 1 }));
-  }, [page]);
+    if (lastPage.current === navPart) return;
+    lastPage.current = navPart;
+    setMotion((m) => ({ part: navPart, count: (m?.count || 0) + 1 }));
+  }, [navPart]);
   // The phone strip scrolls; keep the current section's link in view.
   useEffect(() => {
     const link = document.querySelector<HTMLElement>('.nav-strip [aria-current="page"]');
@@ -487,7 +489,7 @@ export default function App({
                     search={practiceSearch('mix', MY_PRACTICE)}
                     aria-current={myPractice ? 'page' : undefined}
                   >
-                    <NavIcon part={part} sidebar />
+                    <NavIcon part={part} motion={motion} sidebar />
                     <span className="nav-label" data-label={t('Woorden oefenen', 'Practise words')}>
                       {t('Woorden oefenen', 'Practise words')}
                     </span>

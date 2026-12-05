@@ -219,7 +219,10 @@
 }
 /* Each icon moves once when the learner navigates to its section (not on page load, not on hover): the book opens,
    the headphones nod, the pen writes, the microphone sounds, the mill turns, the word
-   card comes off the stack, the stopwatch sweeps and the bars grow. */
+   card comes off the stack, the stopwatch sweeps and the bars grow. The filled sidebar
+   icons (5 December 2026): the headphones bob to a beat with each cup thumping, the
+   letters of Aa drop in one after the other, and a practice card is dealt off the
+   stack before its tick is drawn. */
 .nav-icon[data-animate] .book-left {
   transform-origin: 12px 12px;
   animation: icon-open 560ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -276,6 +279,110 @@
 }
 .nav-icon[data-animate] .bar:nth-child(4) {
   animation-delay: 180ms;
+}
+.sidebar-icon[data-animate] .phones-bop {
+  transform-origin: 12px 20px;
+  animation: icon-bop 780ms ease-in-out;
+}
+.sidebar-icon[data-animate] .cup {
+  animation: icon-thump 300ms ease-out backwards;
+}
+.sidebar-icon[data-animate] .cup-left {
+  transform-origin: 5.25px 15.85px;
+  animation-delay: 90ms;
+}
+.sidebar-icon[data-animate] .cup-right {
+  transform-origin: 18.75px 15.85px;
+  animation-delay: 300ms;
+}
+.sidebar-icon[data-animate] .letter {
+  animation: icon-letter 460ms cubic-bezier(0.3, 0.7, 0.3, 1.2) backwards;
+}
+.sidebar-icon[data-animate] .letter-big {
+  transform-origin: 6.9px 18.2px;
+}
+.sidebar-icon[data-animate] .letter-small {
+  transform-origin: 17.7px 18.2px;
+  animation-delay: 150ms;
+}
+.sidebar-icon[data-animate] .card-back {
+  transform-origin: 11px 16px;
+  animation: icon-make-room 560ms ease-in-out;
+}
+.sidebar-icon[data-animate] .card-front {
+  transform-origin: 13.75px 14px;
+  animation: icon-deal 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sidebar-icon[data-animate] .tick {
+  stroke-dasharray: 10;
+  animation: icon-tick 300ms 340ms ease-out backwards;
+}
+@keyframes icon-bop {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  22% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+  76% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes icon-thump {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.2);
+  }
+}
+@keyframes icon-letter {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.6);
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(0.7px) scale(1.05, 0.95);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes icon-make-room {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  40% {
+    transform: rotate(-7deg) translateX(-0.6px);
+  }
+}
+@keyframes icon-deal {
+  0% {
+    transform: translate(-3.5px, -4px) rotate(-8deg);
+  }
+  65% {
+    transform: translate(0.4px, 0.3px) rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes icon-tick {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes icon-flip {
   0% {

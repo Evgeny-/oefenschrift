@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 const PAPER = '#f3f8ff';
 const CORAL = '#ed806f';
 const AMBER = '#f4b64d';
-const WORD_LETTERS =
-  'M2.8 18.2 6.9 5.8 11 18.2M4.25 14h5.3 ' +
+const LETTER_A = 'M2.8 18.2 6.9 5.8 11 18.2M4.25 14h5.3';
+const LETTER_SMALL_A =
   'M21.15 18.2V10M21.15 14.1c0 2.25-1.55 4.1-3.45 4.1s-3.45-1.85-3.45-4.1 1.55-4.1 3.45-4.1 3.45 1.85 3.45 4.1Z';
+const HEADBAND = 'M4.6 14v-2.1a7.4 7.4 0 0 1 14.8 0V14';
 
 // Filled shapes for the 16px sidebar slot. The groups share the navigation's existing motion.
 export const sidebarGlyphs: Record<string, ReactNode> = {
@@ -30,11 +31,27 @@ export const sidebarGlyphs: Record<string, ReactNode> = {
     </>
   ),
   listening: (
-    <g className="phones">
-      <path d="M4.6 14v-2.1a7.4 7.4 0 0 1 14.8 0V14" strokeWidth="4" />
-      <path d="M4.6 14v-2.1a7.4 7.4 0 0 1 14.8 0V14" stroke={CORAL} strokeWidth="2.35" />
-      <rect x="2.7" y="12.1" width="5.1" height="7.5" rx="2.25" fill={CORAL} />
-      <rect x="16.2" y="12.1" width="5.1" height="7.5" rx="2.25" fill={CORAL} />
+    <g className="phones-bop">
+      <path d={HEADBAND} strokeWidth="4" />
+      <path d={HEADBAND} stroke={CORAL} strokeWidth="2.35" />
+      <rect
+        className="cup cup-left"
+        x="2.7"
+        y="12.1"
+        width="5.1"
+        height="7.5"
+        rx="2.25"
+        fill={CORAL}
+      />
+      <rect
+        className="cup cup-right"
+        x="16.2"
+        y="12.1"
+        width="5.1"
+        height="7.5"
+        rx="2.25"
+        fill={CORAL}
+      />
     </g>
   ),
   writing: (
@@ -62,24 +79,34 @@ export const sidebarGlyphs: Record<string, ReactNode> = {
     </>
   ),
   words: (
-    <g className="card">
-      <path d={WORD_LETTERS} strokeWidth="3.7" />
-      <path d={WORD_LETTERS} stroke={AMBER} strokeWidth="2.3" />
-    </g>
+    <>
+      <g className="letter letter-big">
+        <path d={LETTER_A} strokeWidth="3.7" />
+        <path d={LETTER_A} stroke={AMBER} strokeWidth="2.3" />
+      </g>
+      <g className="letter letter-small">
+        <path d={LETTER_SMALL_A} strokeWidth="3.7" />
+        <path d={LETTER_SMALL_A} stroke={AMBER} strokeWidth="2.3" />
+      </g>
+    </>
   ),
   'word-practice': (
     <>
-      <rect
-        x="2.5"
-        y="4.1"
-        width="16.8"
-        height="12"
-        rx="2.3"
-        transform="rotate(-8 11 10)"
-        fill="#39b9b0"
-      />
-      <rect x="6" y="8.2" width="15.5" height="11.9" rx="2.3" fill="#83e0d7" />
-      <path d="m10.5 14 2.2 2.2 4.7-4.7" />
+      <g className="card-back">
+        <rect
+          x="2.5"
+          y="4.1"
+          width="16.8"
+          height="12"
+          rx="2.3"
+          transform="rotate(-8 11 10)"
+          fill="#39b9b0"
+        />
+      </g>
+      <g className="card-front">
+        <rect x="6" y="8.2" width="15.5" height="11.9" rx="2.3" fill="#83e0d7" />
+        <path className="tick" d="m10.5 14 2.2 2.2 4.7-4.7" />
+      </g>
     </>
   ),
   progress: (
