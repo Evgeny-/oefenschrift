@@ -13,9 +13,11 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       '@base-ui/react/dialog',
+      '@base-ui/react/menu',
       '@base-ui/react/popover',
       '@base-ui/react/radio',
       '@base-ui/react/radio-group',
+      '@base-ui/react/slider',
       '@base-ui/react/switch',
       'echarts/core',
       'echarts/charts',
