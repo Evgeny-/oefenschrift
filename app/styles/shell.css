@@ -520,9 +520,12 @@
   min-width: 1.75rem;
   min-height: 1.75rem;
 }
-.side-settings .segment svg {
+.side-settings .segment :is(svg, .theme-preview-icon) {
   width: 14px;
   height: 14px;
+}
+[data-theme='dark'] .theme-preview-icon {
+  filter: contrast(0.7) brightness(1.16);
 }
 .side-settings .segment .language-flag {
   width: 18px;

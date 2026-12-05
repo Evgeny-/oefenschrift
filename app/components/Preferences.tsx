@@ -1,14 +1,35 @@
 import React from 'react';
 import { Popover } from '@base-ui/react/popover';
+import { useLocation } from 'react-router';
 import { useStudyContext } from '../StudyContext';
 import { Segments, ThemeIcon, LanguageFlag } from './Controls';
 import SegmentLinks from './SegmentLinks';
-import { withBase } from '../domain/base';
+import { mediaUrl, withBase } from '../domain/base';
 import AppLink from './AppLink';
+import type { Language, Theme } from '../types';
+
+type SettingsIconSet = 'flat' | 'enamel';
+
+function ChoiceIcon({ choice, icons }: { choice: Language | Theme; icons?: SettingsIconSet }) {
+  const flag = choice === 'nl' || choice === 'en';
+  if (!icons) return flag ? <LanguageFlag language={choice} /> : <ThemeIcon theme={choice} />;
+
+  const size = flag ? 24 : 18;
+  return (
+    <img
+      className={flag ? 'language-flag' : 'theme-preview-icon'}
+      src={mediaUrl(`images/settings-icons/${icons}/${choice}.webp`)}
+      width={size}
+      height={size}
+      alt=""
+      draggable={false}
+    />
+  );
+}
 
 // The language choice links to this page in the other language (/en or the plain path),
 // so the two versions point at each other for readers and crawlers alike.
-function Choices({ prefix = '' }) {
+function Choices({ prefix = '', icons }: { prefix?: string; icons?: SettingsIconSet }) {
   const { state, setting, pathIn, t } = useStudyContext();
   return (
     <>
@@ -19,13 +40,13 @@ function Choices({ prefix = '' }) {
         options={[
           {
             value: 'nl',
-            label: <LanguageFlag language="nl" />,
+            label: <ChoiceIcon choice="nl" icons={icons} />,
             ariaLabel: 'Nederlands',
             href: withBase(pathIn('nl')),
           },
           {
             value: 'en',
-            label: <LanguageFlag language="en" />,
+            label: <ChoiceIcon choice="en" icons={icons} />,
             ariaLabel: 'English',
             href: withBase(pathIn('en')),
           },
@@ -37,11 +58,19 @@ function Choices({ prefix = '' }) {
         label={t('Thema', 'Theme')}
         value={state.settings.theme}
         options={[
-          { value: 'light', label: <ThemeIcon theme="light" />, ariaLabel: t('Licht', 'Light') },
-          { value: 'dark', label: <ThemeIcon theme="dark" />, ariaLabel: t('Donker', 'Dark') },
+          {
+            value: 'light',
+            label: <ChoiceIcon choice="light" icons={icons} />,
+            ariaLabel: t('Licht', 'Light'),
+          },
+          {
+            value: 'dark',
+            label: <ChoiceIcon choice="dark" icons={icons} />,
+            ariaLabel: t('Donker', 'Dark'),
+          },
           {
             value: 'system',
-            label: <ThemeIcon theme="system" />,
+            label: <ChoiceIcon choice="system" icons={icons} />,
             ariaLabel: t('Systeem', 'System'),
           },
         ]}
@@ -56,10 +85,12 @@ function Choices({ prefix = '' }) {
 }
 export default function Preferences() {
   const { t } = useStudyContext();
+  const requested = new URLSearchParams(useLocation().search).get('settings-icons');
+  const icons = requested === 'flat' || requested === 'enamel' ? requested : undefined;
   return (
     <>
       <div className="side-settings">
-        <Choices />
+        <Choices icons={icons} />
       </div>
       <div className="mobile-preferences">
         <Popover.Root>
@@ -92,7 +123,7 @@ export default function Preferences() {
               <Popover.Popup className="preferences-popup">
                 <Popover.Title>{t('Voorkeuren', 'Preferences')}</Popover.Title>
                 <div className="preferences-choices">
-                  <Choices prefix="mobile-" />
+                  <Choices prefix="mobile-" icons={icons} />
                 </div>
               </Popover.Popup>
             </Popover.Positioner>

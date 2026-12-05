@@ -141,3 +141,5 @@ The vocabulary practice lists show A1, A2 and B1 on enamel pins inside the exist
 The sidebar wordmark's speech bubble has a thin brass-coloured rim and a short inner highlight. These details sit inside the animated SVG group with the orange bubble and the white letters.
 
 The sidebar navigation icons use inline SVG paths in the existing 16px slots. Subject colours follow the cards, with coral for listening and pink for speaking. Words uses Aa lettering, raspberry (#e9667f) since 5 December 2026: amber read as yellow. Its A hops and the a drops in after it. The paths reuse the section animations and use a lighter contour in the dark theme. New and Nieuw sit on a compact coral tag with a pointed end.
+
+The generated language and theme icons can be compared on the live site with `?settings-icons=flat` or `?settings-icons=enamel`. Both versions use the established round controls. The language links keep the preview parameter.

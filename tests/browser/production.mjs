@@ -55,6 +55,25 @@ for (const [path, expected] of [
   checks.push(`${path}: ${expected} with cache prevention`);
 }
 const plainHTML = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+for (const style of ['flat', 'enamel']) {
+  const response = await fetch(site + '/en/words?settings-icons=' + style);
+  assert.equal(response.status, 200);
+  const html = plainHTML(await response.text());
+  for (const choice of ['nl', 'en', 'light', 'dark', 'system']) {
+    const path = `/images/settings-icons/${style}/${choice}.webp`;
+    assert.ok(html.includes(`src="${base + path}"`), path);
+    const icon = await fetch(site + path);
+    assert.equal(icon.status, 200, path);
+    assert.equal(icon.headers.get('content-type'), 'image/webp');
+    await icon.arrayBuffer();
+  }
+  assert.ok(html.includes(`href="${base}/words?settings-icons=${style}"`));
+}
+const defaultSettings = plainHTML(await fetch(site + '/en/words').then((r) => r.text()));
+assert.ok(!defaultSettings.includes('/images/settings-icons/'));
+checks.push(
+  'Both opt-in settings previews serve all five icons and keep the preview in language links',
+);
 const legacyResponse = await fetch(site + '/en/a2/speaking.data');
 const { value: legacyData } = await decodeRouteData(legacyResponse.body, globalThis);
 assert.equal(legacyData['routes/study'].data.catalogue.length, bank.length);

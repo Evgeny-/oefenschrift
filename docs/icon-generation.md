@@ -130,3 +130,30 @@ Bottom row from left to right:
 
 Exactly eight equally legible icons, in the specified order. True transparency; render each symbol as pure flat-color artwork.
 ```
+
+### Language and theme icon previews
+
+The public preview opens with `?settings-icons=flat` or `?settings-icons=enamel`. The round selector uses the five 64px WebP crops under `assets/images/settings-icons/`.
+
+Use the following prompt and append one of the two art directions.
+
+```text
+Create a transparent sprite atlas for the language and theme controls of a Dutch learning web app. Each drawing will display at 14 to 18 CSS pixels and must read immediately at that size. The input image is a visual style reference only. Create the five new motifs below.
+
+The atlas has exactly THREE equal columns and TWO equal rows. X centres are 16.7%, 50%, and 83.3% of the width, y centres 25% and 75% of the height. Reserve a wide transparent margin inside each cell and keep every motif isolated. Real alpha around every icon, not a backdrop. No words, logo, label or extra object. The last cell is empty and transparent.
+
+Top left: a round Netherlands flag icon, three solid horizontal bands red, pure white, cobalt-blue. Top middle: a round United Kingdom Union Jack icon, accurate dark blue, white cross and white diagonals with red inset stripes. Keep its central red cross clear at thumbnail size. Both flags are the same circular size.
+Top right: one warm yellow-orange sun from the front, solid circle with 8 short chunky separated rays. Bottom left: a single lavender crescent moon, without stars. Bottom middle: one blue desktop monitor, a simple rounded rectangle with one short central foot and a broad blue screen. No details inside the screen and no backing button. All three theme designs have the same apparent size.
+```
+
+#### Flat artwork
+
+```text
+Art direction: the same crisp, bold, flat graphic shapes as the reference's blue and teal icons. Clean two-tone colour with a slim dark ink contour. White is cool and bright. No texture, grain, beige, metal, glare, shading or blur. Large graphic negative shapes. The circle edge of each flag can use the same thin dark outline.
+```
+
+#### Graphite-rim enamel
+
+```text
+Art direction: miniature satin soft-enamel pins with charcoal-silver edges and bright flat enamel wells. Use the reference for isolated enamel contours and a direct front view, but use a narrow cool graphite metal contour and pure white enamel, no brown, beige or gold rim. A subtle rim highlight is enough. Theme icons are stamped in their own silhouettes with few parts, no plate behind them. Colours stay clear and visible on white and charcoal sorroundings. Do not draw a stand-alone UI button.
+```
