@@ -64,7 +64,7 @@ test('each page has English metadata under /en and names both languages as alter
 test('the card is the same everywhere and the whole written description survives', () => {
   const home = pageSeo('home', 'A2', bank, sets, 'https://example.test'),
     exercise = pageSeo('exercise/' + bank[0].id, 'A2', bank, sets, 'https://example.test');
-  assert.equal(home.image, 'https://example.test/og.png');
+  assert.equal(home.image, 'https://example.test/og.png?v=2026-12-05');
   assert.equal(exercise.image, home.image);
   assert.ok(home.imageAlt.includes('Oefenschrift'));
   assert.ok(home.description.endsWith('Zonder account.'));

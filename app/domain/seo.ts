@@ -113,8 +113,9 @@ export function pageSeo(
       canonical: alternates[lang],
       noindex,
       alternates,
-      // One card for the whole site: its home page, with the five parts on it.
-      image: root + '/og.png',
+      // One card for the whole site: its home page, with the five parts on it. Bump the
+      // version when the picture is retaken, so services that cache by image URL refetch it.
+      image: root + '/og.png?v=2026-12-05',
       imageAlt: nl
         ? 'Oefenschrift: oefenopgaven voor lezen, luisteren, schrijven, spreken en KNM'
         : 'Oefenschrift: practice tasks for reading, listening, writing, speaking and KNM',
