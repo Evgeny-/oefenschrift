@@ -221,7 +221,7 @@
    the headphones nod, the pen writes, the microphone sounds, the mill turns, the word
    card comes off the stack, the stopwatch sweeps and the bars grow. The filled sidebar
    icons (5 December 2026): the headphones bob to a beat with each cup thumping, the
-   letters of Aa drop in one after the other, and a practice card is dealt off the
+   A of Aa hops and the a drops in after it, and a practice card is dealt off the
    stack before its tick is drawn. */
 .nav-icon[data-animate] .book-left {
   transform-origin: 12px 12px;
@@ -295,15 +295,13 @@
   transform-origin: 18.75px 15.85px;
   animation-delay: 300ms;
 }
-.sidebar-icon[data-animate] .letter {
-  animation: icon-letter 460ms cubic-bezier(0.3, 0.7, 0.3, 1.2) backwards;
-}
 .sidebar-icon[data-animate] .letter-big {
   transform-origin: 6.9px 18.2px;
+  animation: icon-hop 420ms ease-in-out;
 }
 .sidebar-icon[data-animate] .letter-small {
   transform-origin: 17.7px 18.2px;
-  animation-delay: 150ms;
+  animation: icon-letter 460ms 150ms cubic-bezier(0.3, 0.7, 0.3, 1.2) backwards;
 }
 .sidebar-icon[data-animate] .card-back {
   transform-origin: 11px 16px;
@@ -339,6 +337,18 @@
   }
   40% {
     transform: scale(1.2);
+  }
+}
+@keyframes icon-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-2.2px);
+  }
+  65% {
+    transform: translateY(0.4px) scale(1.05, 0.95);
   }
 }
 @keyframes icon-letter {

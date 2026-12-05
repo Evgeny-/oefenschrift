@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 const PAPER = '#f3f8ff';
 const CORAL = '#ed806f';
 const AMBER = '#f4b64d';
+const RASPBERRY = '#e9667f';
 const LETTER_A = 'M2.8 18.2 6.9 5.8 11 18.2M4.25 14h5.3';
 const LETTER_SMALL_A =
   'M21.15 18.2V10M21.15 14.1c0 2.25-1.55 4.1-3.45 4.1s-3.45-1.85-3.45-4.1 1.55-4.1 3.45-4.1 3.45 1.85 3.45 4.1Z';
@@ -82,11 +83,11 @@ export const sidebarGlyphs: Record<string, ReactNode> = {
     <>
       <g className="letter letter-big">
         <path d={LETTER_A} strokeWidth="3.7" />
-        <path d={LETTER_A} stroke={AMBER} strokeWidth="2.3" />
+        <path d={LETTER_A} stroke={RASPBERRY} strokeWidth="2.3" />
       </g>
       <g className="letter letter-small">
         <path d={LETTER_SMALL_A} strokeWidth="3.7" />
-        <path d={LETTER_SMALL_A} stroke={AMBER} strokeWidth="2.3" />
+        <path d={LETTER_SMALL_A} stroke={RASPBERRY} strokeWidth="2.3" />
       </g>
     </>
   ),
