@@ -162,36 +162,6 @@ export function RecordingInfo() {
     </InfoPopover>
   );
 }
-export function LanguageFlag({ language }) {
-  const clip = useId();
-  return (
-    <svg className="language-flag" width="24" height="24" viewBox="0 0 30 30" aria-hidden="true">
-      <defs>
-        <clipPath id={clip}>
-          <circle cx="15" cy="15" r="14" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${clip})`}>
-        {language === 'nl' ? (
-          <>
-            <path fill="#ae1c28" d="M0 0h30v10H0z" />
-            <path fill="#fff" d="M0 10h30v10H0z" />
-            <path fill="#21468b" d="M0 20h30v10H0z" />
-          </>
-        ) : (
-          <>
-            <path fill="#012169" d="M0 0h30v30H0z" />
-            <path stroke="#fff" strokeWidth="6" d="m-15 0 60 30m0-30-60 30" />
-            <path stroke="#c8102e" strokeWidth="2" d="m-15 0 60 30m0-30-60 30" />
-            <path stroke="#fff" strokeWidth="10" d="M15 0v30M0 15h30" />
-            <path stroke="#c8102e" strokeWidth="6" d="M15 0v30M0 15h30" />
-          </>
-        )}
-      </g>
-      <circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" strokeOpacity=".15" />
-    </svg>
-  );
-}
 // Single-weight glyphs for subject labels in the content. Their animated parts
 // share class names with the filled sidebar glyphs.
 const navGlyphs = {

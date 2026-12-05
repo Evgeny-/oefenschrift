@@ -55,25 +55,29 @@ for (const [path, expected] of [
   checks.push(`${path}: ${expected} with cache prevention`);
 }
 const plainHTML = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
-for (const style of ['flat', 'enamel']) {
-  const response = await fetch(site + '/en/words?settings-icons=' + style);
-  assert.equal(response.status, 200);
-  const html = plainHTML(await response.text());
-  for (const choice of ['nl', 'en', 'light', 'dark', 'system']) {
-    const path = `/images/settings-icons/${style}/${choice}.webp`;
-    assert.ok(html.includes(`src="${base + path}"`), path);
-    const icon = await fetch(site + path);
-    assert.equal(icon.status, 200, path);
-    assert.equal(icon.headers.get('content-type'), 'image/webp');
-    await icon.arrayBuffer();
-  }
-  assert.ok(html.includes(`href="${base}/words?settings-icons=${style}"`));
+const wordsResponse = await fetch(site + '/en/words');
+assert.equal(wordsResponse.status, 200);
+const wordsHTML = plainHTML(await wordsResponse.text());
+for (const icon of [
+  'flat/nl',
+  'flat/en',
+  'flat/light',
+  'flat/dark',
+  'flat/system',
+  'levels/a1-amber',
+  'levels/a2-coral',
+  'levels/b1-teal',
+]) {
+  const path = `/images/settings-icons/${icon}.webp`;
+  assert.ok(wordsHTML.includes(`src="${base + path}"`), path);
+  const image = await fetch(site + path);
+  assert.equal(image.status, 200, path);
+  assert.equal(image.headers.get('content-type'), 'image/webp');
+  await image.arrayBuffer();
 }
-const defaultSettings = plainHTML(await fetch(site + '/en/words').then((r) => r.text()));
-assert.ok(!defaultSettings.includes('/images/settings-icons/'));
-checks.push(
-  'Both opt-in settings previews serve all five icons and keep the preview in language links',
-);
+assert.ok(wordsHTML.includes(`href="${base}/words"`));
+assert.ok(!wordsHTML.includes('/images/settings-icons/levels/b2.webp'));
+checks.push('The sidebar renders the level, language and theme artwork before JavaScript');
 const legacyResponse = await fetch(site + '/en/a2/speaking.data');
 const { value: legacyData } = await decodeRouteData(legacyResponse.body, globalThis);
 assert.equal(legacyData['routes/study'].data.catalogue.length, bank.length);

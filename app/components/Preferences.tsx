@@ -1,24 +1,19 @@
 import React from 'react';
 import { Popover } from '@base-ui/react/popover';
-import { useLocation } from 'react-router';
 import { useStudyContext } from '../StudyContext';
-import { Segments, ThemeIcon, LanguageFlag } from './Controls';
+import { Segments } from './Controls';
 import SegmentLinks from './SegmentLinks';
 import { mediaUrl, withBase } from '../domain/base';
 import AppLink from './AppLink';
 import type { Language, Theme } from '../types';
 
-type SettingsIconSet = 'flat' | 'enamel';
-
-function ChoiceIcon({ choice, icons }: { choice: Language | Theme; icons?: SettingsIconSet }) {
+function ChoiceIcon({ choice }: { choice: Language | Theme }) {
   const flag = choice === 'nl' || choice === 'en';
-  if (!icons) return flag ? <LanguageFlag language={choice} /> : <ThemeIcon theme={choice} />;
-
   const size = flag ? 24 : 18;
   return (
     <img
-      className={flag ? 'language-flag' : 'theme-preview-icon'}
-      src={mediaUrl(`images/settings-icons/${icons}/${choice}.webp`)}
+      className={flag ? 'language-flag' : 'theme-icon'}
+      src={mediaUrl(`images/settings-icons/flat/${choice}.webp`)}
       width={size}
       height={size}
       alt=""
@@ -29,7 +24,7 @@ function ChoiceIcon({ choice, icons }: { choice: Language | Theme; icons?: Setti
 
 // The language choice links to this page in the other language (/en or the plain path),
 // so the two versions point at each other for readers and crawlers alike.
-function Choices({ prefix = '', icons }: { prefix?: string; icons?: SettingsIconSet }) {
+function Choices({ prefix = '' }: { prefix?: string }) {
   const { state, setting, pathIn, t } = useStudyContext();
   return (
     <>
@@ -40,13 +35,13 @@ function Choices({ prefix = '', icons }: { prefix?: string; icons?: SettingsIcon
         options={[
           {
             value: 'nl',
-            label: <ChoiceIcon choice="nl" icons={icons} />,
+            label: <ChoiceIcon choice="nl" />,
             ariaLabel: 'Nederlands',
             href: withBase(pathIn('nl')),
           },
           {
             value: 'en',
-            label: <ChoiceIcon choice="en" icons={icons} />,
+            label: <ChoiceIcon choice="en" />,
             ariaLabel: 'English',
             href: withBase(pathIn('en')),
           },
@@ -60,17 +55,17 @@ function Choices({ prefix = '', icons }: { prefix?: string; icons?: SettingsIcon
         options={[
           {
             value: 'light',
-            label: <ChoiceIcon choice="light" icons={icons} />,
+            label: <ChoiceIcon choice="light" />,
             ariaLabel: t('Licht', 'Light'),
           },
           {
             value: 'dark',
-            label: <ChoiceIcon choice="dark" icons={icons} />,
+            label: <ChoiceIcon choice="dark" />,
             ariaLabel: t('Donker', 'Dark'),
           },
           {
             value: 'system',
-            label: <ChoiceIcon choice="system" icons={icons} />,
+            label: <ChoiceIcon choice="system" />,
             ariaLabel: t('Systeem', 'System'),
           },
         ]}
@@ -85,12 +80,10 @@ function Choices({ prefix = '', icons }: { prefix?: string; icons?: SettingsIcon
 }
 export default function Preferences() {
   const { t } = useStudyContext();
-  const requested = new URLSearchParams(useLocation().search).get('settings-icons');
-  const icons = requested === 'flat' || requested === 'enamel' ? requested : undefined;
   return (
     <>
       <div className="side-settings">
-        <Choices icons={icons} />
+        <Choices />
       </div>
       <div className="mobile-preferences">
         <Popover.Root>
@@ -123,7 +116,7 @@ export default function Preferences() {
               <Popover.Popup className="preferences-popup">
                 <Popover.Title>{t('Voorkeuren', 'Preferences')}</Popover.Title>
                 <div className="preferences-choices">
-                  <Choices prefix="mobile-" icons={icons} />
+                  <Choices prefix="mobile-" />
                 </div>
               </Popover.Popup>
             </Popover.Positioner>

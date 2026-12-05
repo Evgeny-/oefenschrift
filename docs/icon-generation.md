@@ -133,7 +133,7 @@ Exactly eight equally legible icons, in the specified order. True transparency; 
 
 ### Language and theme icon previews
 
-The public preview opens with `?settings-icons=flat` or `?settings-icons=enamel`. The round selector uses the five 64px WebP crops under `assets/images/settings-icons/`.
+The language and theme switches use the five flat 64px WebP crops in `assets/images/settings-icons/flat/`. The graphite-rim set is stored beside them.
 
 Use the following prompt and append one of the two art directions.
 
@@ -157,3 +157,18 @@ Art direction: the same crisp, bold, flat graphic shapes as the reference's blue
 ```text
 Art direction: miniature satin soft-enamel pins with charcoal-silver edges and bright flat enamel wells. Use the reference for isolated enamel contours and a direct front view, but use a narrow cool graphite metal contour and pure white enamel, no brown, beige or gold rim. A subtle rim highlight is enough. Theme icons are stamped in their own silhouettes with few parts, no plate behind them. Colours stay clear and visible on white and charcoal sorroundings. Do not draw a stand-alone UI button.
 ```
+
+### Sidebar level lettering
+
+Generate a separate 2 × 2 atlas per style with the built-in ImageGen tool. The sidebar uses Amber for A1, Coral for A2 and Teal for B1 at 18 × 13 CSS pixels, with each level code as alt text. The crops share a cap height on centered 72 × 52 WebP canvases in `assets/images/settings-icons/levels/`. The Cobalt B2 crop is stored for future use.
+
+Append the chosen style line to the common prompt.
+
+```text
+Use case: logo-brand. Design a coordinated miniature set of typographic icons for the level switch of a Dutch adult language-learning website. Output a square genuinely transparent RGBA PNG atlas with exactly two equal columns by two equal rows. Top left exactly “A1”, top right exactly “A2”, bottom left exactly “B1”, bottom right exactly “B2”. Each pair of two glyphs is the whole icon; upright side-by-side on one baseline, in the middle of its own quadrant, with at least twelve percent transparent margins within the quadrant and a clearly visible transparent gap between glyphs. All four have matching cap height, sturdy medium-bold strokes and large open counters. Design for a visible cap height of 10 pixels: the confident solid saturated color face should dominate and be plainly readable from a glance. Any edge treatment must be a delicate hairline, only 3–4 percent of cap height; never use a thick border or dark heavy outline. Use colour, clear shapes and small typographic details to differentiate the style. Standard Latin uppercase capitals and easily recognized numbers; respect the exact four labels. Front-on artwork with rational shapes, no cartoon bubble letters, backing badge, circle, stickers, cream or grey fill, photos, gradients, blur, shadows, background, or other objects. Transparent negative spaces and actual alpha around the letters.
+```
+
+- **Coral** Coral sign lettering. Draw in the spirit of neatly hand-painted Dutch shop numerals, a lightly softened slabless sans with a gently tapered leg of A, smoothly balanced B and a clean diagonal flag on 1. Use a single strong baked coral face (#DB5940, between orange and red) and a very fine deep burnt red keyline (#873126). Solid colour should have ample area; deliberately omit a second decorative stroke.
+- **Cobalt** Cobalt wayfinding. Use a slightly condensed, evenly weighted transport-style sans with straight-cut terminals and crisply cut angles. The numeral 1 has a diagonal flag and a stable short foot. Use strong bright cobalt-blue faces (#3168CE) with a delicate darker cobalt-blue edge (#1F4798), never near-black. Blue letterforms must be light enough to read on charcoal and distinct from white.
+- **Teal** Teal letterpress. Choose robust humanist sans with a slightly raised A crossbar, generous curved counters in B and true corners at the extremities. The shapes should feel crafted, modest and resilient, with almost no outlining. Saturated deep blue-green faces (#118F78) with an extremely fine darker teal edge (#176655), same hue family. Keep the faces large and smooth.
+- **Amber** Amber chamfer. Signmaker's bold compact sans with one or two crisp 45 degree cuts on exposed outside corners; keep A open and B clearly recognizable. Solid deep amber faces (#D48B2C). Use the finest warm brown line (#91501C) only just inside the lower or right edges of the glyphs, like two colors of printing. Leave the top and left edges clean so the rich flat honey color takes most of the glyph.

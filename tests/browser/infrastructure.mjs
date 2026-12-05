@@ -147,12 +147,12 @@ try {
   await evaluate('document.fonts.ready.then(()=>true)');
   await settle();
   await check(
-    `document.querySelector('#level-control [data-checked]').textContent==='B1'&&window.initialSlides.length===0`,
+    `document.querySelector('#level-control [data-checked] img')?.alt==='B1'&&window.initialSlides.length===0`,
     'Saved B1 is selected immediately, with no initial sliding animation',
   );
   await check(
-    `getComputedStyle(document.querySelector('.segments')).borderWidth==='0px'&&getComputedStyle(document.querySelector('.selection-indicator')).borderWidth==='0px'`,
-    'Round selectors have no outer or inner borders',
+    `['level', 'language', 'theme'].map(control=>getComputedStyle(document.querySelector('#'+control+'-control .segments')).boxShadow).every((shadow,_,shadows)=>shadow.includes('inset')&&shadow===shadows[0])`,
+    'Level, language and theme have the same inset track',
   );
   await check(
     `getComputedStyle(document.querySelector('#level-control .selection-indicator')).backgroundColor==='rgb(255, 255, 255)'&&getComputedStyle(document.querySelector('#theme-control .selection-indicator')).backgroundColor==='rgb(255, 255, 255)'`,
@@ -200,7 +200,7 @@ try {
   await check(`location.pathname==='/en/a2/reading'`, 'Changing level updates the address');
   await send('browsingContext.traverseHistory', { context, delta: -1 });
   await wait(
-    `location.pathname==='/en/b1/reading'&&document.querySelector('#level-control [data-checked]')?.textContent==='B1'`,
+    `location.pathname==='/en/b1/reading'&&document.querySelector('#level-control [data-checked]')?.dataset.choice==='B1'`,
   );
   await check(
     `document.querySelector('.heading p').textContent.startsWith('B1')`,
@@ -208,7 +208,7 @@ try {
   );
   await send('browsingContext.traverseHistory', { context, delta: 1 });
   await wait(
-    `location.pathname==='/en/a2/reading'&&document.querySelector('#level-control [data-checked]')?.textContent==='A2'`,
+    `location.pathname==='/en/a2/reading'&&document.querySelector('#level-control [data-checked]')?.dataset.choice==='A2'`,
   );
   await click('[data-page="progress"]');
   await wait(`document.querySelector('h1')?.textContent==='Your progress'`);
