@@ -522,7 +522,8 @@ export function validateBatch(
       if (share < 0.2 && totalQuestions >= 10 && ['A', 'B', 'C'].includes(k))
         fail(`answer key ${k} is ${(share * 100).toFixed(0)}% of keys (min 20%)`);
     }
-    if (!keyCounts.C) fail('no question has C as the key');
+    // One or two questions cannot use every letter.
+    if (!keyCounts.C && totalQuestions >= 3) fail('no question has C as the key');
     const four = (optionCounts[4] || 0) / totalQuestions;
     const a2reading = batch.every((i: any) => i.level === 'A2' && i.part === 'reading');
     if (a2reading && (four < 0.25 || four > 0.55))

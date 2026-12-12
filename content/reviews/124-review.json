@@ -1,0 +1,85 @@
+{
+  "review_id": "124-a2-knm-key-fix-2026-12-12",
+  "source": "content/batches/124-original.json",
+  "proposed_source": "content/batches/124-proposed.json",
+  "source_sha256": "01f229a83c2981146ca3bf6fe8f6cce792577d4db46aa96cd1cc77e34cd6a0c2",
+  "review_type": "independent AI editorial review of 1 revised A2 KNM item (key correction), source re-verified against the primary Dutch government page opened on 2026-12-12",
+  "rubric": "content/reviews/rubric.md",
+  "reviewed_at": "2026-12-12T00:00:00Z",
+  "reviewer": "Independent AI reviewer (Sonnet 5.5), separate from the author agent; AI editorial review, not human validation.",
+  "review_contract_version": 2,
+  "replaces": [
+    "A2:knm:batch110-vrouw-directeur:1"
+  ],
+  "meaning_first": {
+    "verdict": "pass",
+    "review_order": "source-before-questions",
+    "packet_sha256": "92d765794f0b45ebcc96c1f4d87594b168832b2f42ccfde3ba78eef07e380bd6",
+    "independence_note": "The blind packet was read first, with the brief, rubric and blueprint sections, and findings were written to content/reviews/124-review.md before the full item, options, key or notes were opened. I then chose key B independently before reading the notes. The proposed file differs from the original only in sourceReviewedAt and the sourceNote date, so the packet rebuilt from the proposed bytes is unchanged in substance."
+  },
+  "tone_balance": {
+    "ordinary": 1,
+    "light_humor": 0,
+    "target_share": 0.15,
+    "scope_note": "One ordinary everyday civic scene (a job application). It replaces a published item classified the same way, so the program count does not change; the coordinator checks the combined count."
+  },
+  "batch_verdict": "pass",
+  "ready_for_integration": true,
+  "counts": {
+    "pass": 1,
+    "edited_by_reviewer": 1,
+    "revise": 0,
+    "reject": 0
+  },
+  "edits": [
+    {
+      "field": "sourceReviewedAt",
+      "new": "2026-12-12",
+      "why": "Official page opened and confirmed on this date."
+    },
+    {
+      "field": "sourceNote",
+      "new": "'(opened 2026-11-22)' changed to '(opened 2026-12-12)'",
+      "why": "Keeps the access date in step with the verification."
+    }
+  ],
+  "rejected": [],
+  "checks": {
+    "batch_check": "npm run batch:check -- content/batches/124-proposed.json: 1 item, 1 question, keys B1, no failures, no warnings (info: already in the catalogue, revision)",
+    "batch_review_source": "packet_sha256 92d765794f0b45ebcc96c1f4d87594b168832b2f42ccfde3ba78eef07e380bd6",
+    "independent_key": "B",
+    "only_field_differing_from_110": "questions[0].answer (C in 110, B in 124), verified field by field with a script",
+    "prompt_options_text_imageBrief_unchanged": true,
+    "card_word_count": 29,
+    "prompt_word_count": 18,
+    "options_per_question": 3,
+    "answer_signals": "key not longest; no prompt word recurs only in the key; no nooit/altijd",
+    "level_vs_official_knm": "comparable",
+    "source_page": "https://www.rijksoverheid.nl/themas/werk/gelijke-behandeling-op-het-werk/regels-gelijke-behandeling-op-het-werk opened 2026-12-12 (HTTP 200)"
+  },
+  "items": [
+    {
+      "id": "A2:knm:batch110-vrouw-directeur:1",
+      "verdict": "pass",
+      "level": "comparable",
+      "evidence": {
+        "quote": "Dat is discriminatie en dat mag niet",
+        "key": "B: Een soort discriminatie",
+        "sources": [
+          "https://www.rijksoverheid.nl/themas/werk/gelijke-behandeling-op-het-werk/regels-gelijke-behandeling-op-het-werk"
+        ],
+        "access_date": "2026-12-12",
+        "summary": "Rijksoverheid (opened 2026-12-12), Direct onderscheid werknemers: 'wanneer een vrouw hoort dat zij geen directeur wordt, omdat zij vrouw is. Direct onderscheid mag niet, behalve als de wet een uitzondering maakt.' Key B (Een soort discriminatie) is the item's own card statement; the stored answer B matches my independent key. Distractors: A 'Een gewone keuze van het bedrijf' is false, employers may not choose this; C 'Een regel van de wet' is false, the law forbids the requirement rather than containing it. The 110 key C contradicted card, quote and explanation and is corrected to B."
+      },
+      "meaning": {
+        "verdict": "pass",
+        "tone": "ordinary",
+        "coherence_rating": 4,
+        "situation_summary": "Priya applies for a job as director; the company says a director must be a man. The picture shows a woman and a man facing each other across a desk in an office with a closed folder, an ordinary interview setting. The question asks what the law calls this refusal.",
+        "communicative_purpose": "A newcomer applying for work learns that refusing a woman a job because she is a woman is discrimination and not allowed; the card then states equal chances for women and men.",
+        "contrivance_check": "The premise needs no invented event: a company stating a sex requirement in an interview is a plausible case that the official page itself uses as its example. The persona comes first and the question after. The picture matches the setting and shows no text, so it does not reveal the key.",
+        "unsupported_assumptions": []
+      }
+    }
+  ]
+}

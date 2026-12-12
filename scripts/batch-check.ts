@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { validateBatch } from './batch-validation';
 import { unknownWords } from './a1-vocabulary';
+import { keyDrift } from './key-drift';
 import { a2Check, a2StrictText, a2VocabularyApplies, batchNumberOf } from './a2-vocabulary';
 
 const file = process.argv[2];
@@ -25,6 +26,14 @@ const { failures, warnings, revisions, totalQuestions, keyCounts, optionCounts }
   true,
   batchNumber,
 );
+
+// A proposal is compared with the author's file, so a rewritten key cannot pass unnoticed.
+const authored = file.replace(/-proposed\.json$/, '-original.json');
+if (authored !== file && existsSync(authored)) {
+  const drift = keyDrift(JSON.parse(readFileSync(authored, 'utf8')), batch);
+  failures.push(...drift.failures);
+  warnings.push(...drift.warnings);
+}
 
 // Optional A1 sentence starters sit beside the batch and follow the same word list.
 const startersFile = file.replace(/-(original|proposed)\.json$/, (_, kind) =>
