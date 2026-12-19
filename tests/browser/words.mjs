@@ -519,14 +519,14 @@ try {
       );
       if (width === 390) await shot(`phone-${path.split('/').pop()}`);
     }
-    // A round on a phone: no toolbar line above the short title, and the turned card with its
+    // A round on a phone: no toolbar line above the short title and no footer, and the turned card with its
     // answers fits a small screen.
     await navigate('/words/practice?list=irregular-verbs');
     await wait(`document.querySelector('.practice-show')`);
     await click('.practice-card');
     await wait(`document.querySelector('.practice-rating')`);
     await check(
-      `getComputedStyle(document.querySelector('.toolbar')).display==='none'&&document.querySelector('.practice-rating').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth`,
+      `getComputedStyle(document.querySelector('.toolbar')).display==='none'&&getComputedStyle(document.querySelector('.footer')).display==='none'&&document.querySelector('.practice-rating').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth`,
       `A word round at ${width}px drops the toolbar and fits the card and its answers`,
     );
     if (width === 390) await shot('phone-round');

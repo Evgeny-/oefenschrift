@@ -159,7 +159,10 @@
     padding: 1rem 1.25rem 0;
     gap: 0.75rem;
   }
-  .toolbar[data-round] {
+  /* A round of cards on a phone keeps the screen for the card: no back line above it and no
+     footer below it (Stop leads back to the practice page, which has both). */
+  .toolbar[data-round],
+  .footer[data-round] {
     display: none;
   }
   main {

@@ -555,7 +555,7 @@ export default function App({
             {/* A switch of learner starts every screen afresh, without the last one's state. */}
             <React.Fragment key={study.generation}>{screen}</React.Fragment>
           </main>
-          <footer className="footer">
+          <footer className="footer" data-round={practiceRound || undefined}>
             <span className="unofficial">
               {t(
                 // Short in Dutch: the longer notice wrapped the footer onto two lines.
