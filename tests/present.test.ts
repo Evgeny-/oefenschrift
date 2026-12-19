@@ -60,7 +60,7 @@ test('every verb in the word lists has a present tense', () => {
     assert.ok(forms.length, verb.nl);
     for (const [pronoun, form] of forms) {
       assert.match(pronoun, /^(ik|jij|hij|het)$/, verb.nl);
-      assert.match(form, /^[a-zé]+( [a-z]+)*$/, `${verb.nl}: ${form}`);
+      assert.match(form, /^[a-zéë]+( [a-z]+)*$/, `${verb.nl}: ${form}`);
     }
     // A separable verb puts its particle last: "ik bel terug".
     if (verb.verb!.separable) assert.ok(forms[0][1].includes(' '), verb.nl);

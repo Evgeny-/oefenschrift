@@ -29,8 +29,11 @@ const dutch = { lang: 'nl', translate: 'no' } as const;
 export default function WordLists({ route, data }: { route: string; data?: WordsPage }) {
   const { profile, t } = useStudyContext(),
     prefs = useWordPrefs(profile),
+    location = useLocation(),
     practice = route === wordPath(PRACTICE),
-    group = route.startsWith('words/') ? groupBySlug(route.slice(6)) : undefined;
+    group = route.startsWith('words/') ? groupBySlug(route.slice(6)) : undefined,
+    // The practice choice names its sources too; a round of cards does not.
+    choice = practice && !new URLSearchParams(location.search).has('list');
   return (
     <div className="words">
       {practice ? (
@@ -48,7 +51,7 @@ export default function WordLists({ route, data }: { route: string; data?: Words
           )}
         </p>
       )}
-      {group?.slug !== MY_LIST && !practice && <Sources />}
+      {group?.slug !== MY_LIST && (!practice || choice) && <Sources />}
     </div>
   );
 }
@@ -453,6 +456,18 @@ function Sources() {
       , OpenSubtitles 2018,{' '}
       <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">
         CC BY-SA 4.0
+      </a>
+      ).{' '}
+      {t(
+        'Niveaus naar de woordenlijsten van deze site en NT2Lex (',
+        'Levels from this site’s word lists and NT2Lex (',
+      )}
+      <a href="https://cental.uclouvain.be/nt2lex/" rel="noreferrer">
+        Tack e.a. 2018
+      </a>
+      ,{' '}
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noreferrer">
+        CC BY-NC-SA 4.0
       </a>
       ).{' '}
       {t(

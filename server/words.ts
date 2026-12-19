@@ -14,37 +14,23 @@ import {
 } from '../app/domain/words';
 
 const DIRECTORY = 'content/words';
-// The site's own A1 and A2 word lists (config/a1-vocabulary.json, config/a2-vocabulary.json),
-// which the exercises at those levels keep to. They are an editorial choice, not an official
-// CEFR list; practice offers them as "the words of the A1 exercises".
-function listedWords(file: string) {
-  const config = JSON.parse(readFileSync(file, 'utf8'));
-  return new Set(
-    Object.values(config.words as Record<string, string>)
-      .flatMap((group) => group.split(/\s+/))
-      .map((word) => word.toLowerCase())
-      .filter(Boolean),
-  );
-}
+// Each entry's level, from config/word-levels.json (scripts/word-levels.ts): the site's own A1
+// and A2 word lists of the exercises and its further B1 words, lowered where NT2Lex finds the
+// word common in easier NT2 textbooks. An editorial grading, not an official CEFR list. A few
+// entries have no level and appear only in their own lists.
 let cached: WordEntry[] | null = null;
 export function wordEntries(): WordEntry[] {
   if (cached && process.env.NODE_ENV === 'production') return cached;
-  const a1 = listedWords('config/a1-vocabulary.json'),
-    a2 = listedWords('config/a2-vocabulary.json');
+  const levels = JSON.parse(readFileSync('config/word-levels.json', 'utf8')).levels as Record<
+    string,
+    WordEntry['level']
+  >;
   const entries: WordEntry[] = [];
   for (const name of readdirSync(DIRECTORY).sort())
     if (name.endsWith('.json'))
       for (const entry of JSON.parse(readFileSync(join(DIRECTORY, name), 'utf8'))
-        .entries as WordEntry[]) {
-        const word = entry.nl.replace(/^zich /, '').toLowerCase();
-        entries.push(
-          a1.has(word)
-            ? { ...entry, level: 'A1' }
-            : a2.has(word)
-              ? { ...entry, level: 'A2' }
-              : entry,
-        );
-      }
+        .entries as WordEntry[])
+        entries.push(levels[entry.id] ? { ...entry, level: levels[entry.id] } : entry);
   cached = entries;
   return entries;
 }

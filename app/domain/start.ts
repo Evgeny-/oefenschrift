@@ -33,7 +33,8 @@ export interface StartView {
   rest: { set: string; index: number; total: number; closed: boolean }[];
   drafts: string[];
   done: number[];
-  words: { due: number; practised: number } | null;
+  // doneToday: nothing due and My practice's new words of the day are in.
+  words: { due: number; practised: number; doneToday?: boolean } | null;
 }
 // Where a set stands: its units, how far the current one is, and the questions left.
 export function setProgress(set: PracticeSet, session: Session | null, catalogue: Exercise[]) {
@@ -167,7 +168,9 @@ export function encodeStart(view: StartView) {
     n: view.rest.map((r) => [r.set, r.index, r.total, r.closed ? 1 : 0]),
     d: view.drafts,
     k: view.done,
-    w: view.words ? [view.words.due, view.words.practised] : 0,
+    w: view.words
+      ? [view.words.due, view.words.practised, ...(view.words.doneToday ? [1] : [])]
+      : 0,
   };
 }
 const count = (n: unknown, max = 100000) =>
@@ -253,7 +256,9 @@ export function decodeStart(
       })),
       drafts,
       done: c.k,
-      words: Array.isArray(c.w) ? { due: c.w[0], practised: c.w[1] } : null,
+      words: Array.isArray(c.w)
+        ? { due: c.w[0], practised: c.w[1], ...(c.w[2] === 1 && { doneToday: true }) }
+        : null,
     };
   } catch {
     return null;

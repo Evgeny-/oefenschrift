@@ -4,11 +4,14 @@ import { withBase } from '../../domain/base';
 import type { WordEntry } from '../../domain/words';
 import {
   mergeCards,
+  NEW_PER_DAY,
+  newToday,
   practiceStats,
   rate,
   today,
   readCards,
   type CardMode,
+  type CardState,
   type Cards,
   type ModeCards,
   type PracticeMode,
@@ -72,8 +75,14 @@ function read(profile: string): WordPrefs {
 // The words due today and the words ever practised, read straight from storage for the start
 // page's cookie (domain/start.ts).
 export function readWordStats(profile: string) {
-  const stats = practiceStats(mergeCards(allCards(read(profile))), today());
-  return { due: stats.due, practised: stats.practised };
+  const all = allCards(read(profile)),
+    day = today(),
+    stats = practiceStats(mergeCards(all), day);
+  return {
+    due: stats.due,
+    practised: stats.practised,
+    ...(!stats.due && newToday(all, day) >= NEW_PER_DAY && { doneToday: true }),
+  };
 }
 // The server renders the defaults; the saved choices apply once the page has hydrated.
 export default function useWordPrefs(profile: string) {
@@ -108,10 +117,25 @@ export default function useWordPrefs(profile: string) {
       })),
     setHideEnglish: (hideEnglish: boolean) => update(() => ({ hideEnglish })),
     setExamples: (examples: boolean) => update(() => ({ examples })),
+    // A self-rated card known the first time starts at three days; de or het may be a guess.
     rateWord: (id: string, rating: Rating, day: string, mode: CardMode = 'nl-en') =>
       update((p) => {
         const field = CARD_FIELDS[mode];
-        return { [field]: { ...p[field], [id]: rate(p[field][id], rating, day) } };
+        return {
+          [field]: {
+            ...p[field],
+            [id]: rate(p[field][id], rating, day, mode === 'de-het' ? 1 : 2),
+          },
+        };
+      }),
+    // Undo puts a card back as it was before the last answer (gone, if it was new).
+    restoreCard: (id: string, mode: CardMode, card: CardState | undefined) =>
+      update((p) => {
+        const field = CARD_FIELDS[mode],
+          cards = { ...p[field] };
+        if (card) cards[id] = card;
+        else delete cards[id];
+        return { [field]: cards };
       }),
   };
 }

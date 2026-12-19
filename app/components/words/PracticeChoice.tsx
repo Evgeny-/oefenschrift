@@ -245,14 +245,11 @@ export default function Choice({
                       detail={
                         {
                           a1: t(
-                            'De woorden van de A1-oefeningen',
-                            'The words the A1 exercises use',
+                            'De basiswoorden om mee te beginnen',
+                            'The basic words to start with',
                           ),
                           a2: t('Wat er op A2 bij komt', 'What A2 adds'),
-                          b1: t(
-                            'Veelgebruikte woorden buiten de A2-lijst',
-                            'Common words beyond the A2 list',
-                          ),
+                          b1: t('Wat er op B1 bij komt', 'What B1 adds'),
                         }[key]
                       }
                       aside={detail(pools.progress(key))}

@@ -1,8 +1,10 @@
 // Word practice: cards like Anki or gracht.app. The learner sees the Dutch word (or the
 // English, or a noun without its article), thinks of the answer, turns the card and says how
 // it went. Again brings the word back later in the round and tomorrow; Got it spaces it out
-// (1, 3, 7, 14, 30 and then 60 days); Too easy stops it coming back. Everything stays in this
-// browser with the rest of the word lists.
+// (1, 3, 7, 14, 30, 60 and then every 120 days); Too easy stops it coming back. Everything stays in this
+// browser with the rest of the word lists. A word the learner already knew the first time
+// (Got it on a new card) skips the first day and comes back in three, and My practice brings
+// in at most NEW_PER_DAY new cards a day, so the reviews stay at a size one can keep up with.
 import { groupBySlug, groupEntries, MY_LIST, TOP_SIZE, type WordEntry } from './words';
 
 export interface CardState {
@@ -16,14 +18,19 @@ export interface CardState {
   again?: boolean;
   // Too easy: the card no longer comes back.
   done?: boolean;
+  // The local day the card was first answered, to count the new cards of a day.
+  first?: string;
 }
 export type Cards = Record<string, CardState>;
 export type Rating = 'again' | 'good' | 'easy';
 
-export const INTERVALS = [1, 3, 7, 14, 30, 60];
+export const INTERVALS = [1, 3, 7, 14, 30, 60, 120];
 export const ROUND_SIZE = 20;
-// A word counts as learned after three good answers in a row, or Too easy.
-export const LEARNED_STEP = 3;
+// A word counts as learned once it waits a month between reviews (step 5: 30 days), as Anki
+// calls a card mature at three weeks, or after Too easy.
+export const LEARNED_STEP = 5;
+// New cards My practice brings in on one day, over all its rounds (new words and new ways).
+export const NEW_PER_DAY = 10;
 
 export function today(now = new Date()) {
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -34,11 +41,21 @@ export function addDays(day: string, days: number) {
   return today(new Date(y, m - 1, d + days));
 }
 
-export function rate(card: CardState | undefined, rating: Rating, day: string): CardState {
+// firstStep: where Got it on a card never answered before starts. A self-rated card (the
+// learner knew the word before practising it) starts at the second step, three days; de or
+// het, where a first right answer may be a guess, at the first.
+export function rate(
+  card: CardState | undefined,
+  rating: Rating,
+  day: string,
+  firstStep = 1,
+): CardState {
   const seen = (card?.seen || 0) + 1,
-    misses = card?.misses || 0;
+    misses = card?.misses || 0,
+    first = card ? card.first : day,
+    since = first ? { first } : {};
   if (rating === 'again')
-    return { step: 0, due: addDays(day, 1), seen, misses: misses + 1, again: true };
+    return { step: 0, due: addDays(day, 1), seen, misses: misses + 1, again: true, ...since };
   if (rating === 'easy')
     return {
       step: INTERVALS.length,
@@ -46,9 +63,16 @@ export function rate(card: CardState | undefined, rating: Rating, day: string): 
       seen,
       misses,
       done: true,
+      ...since,
     };
-  const step = (card?.again ? 0 : card?.step || 0) + 1;
-  return { step, due: addDays(day, INTERVALS[Math.min(step, INTERVALS.length) - 1]), seen, misses };
+  const step = card ? (card.again ? 0 : card.step) + 1 : firstStep;
+  return {
+    step,
+    due: addDays(day, INTERVALS[Math.min(step, INTERVALS.length) - 1]),
+    seen,
+    misses,
+    ...since,
+  };
 }
 export const isDue = (card: CardState | undefined, day: string) =>
   !!card && !card.done && card.due <= day;
@@ -78,13 +102,16 @@ export function buildRound(
   random: () => number = Math.random,
   // Places kept for new words however much is due (My practice keeps a few).
   minNew = 0,
+  // New words the round may take at most (what is left of My practice's day).
+  newLimit = Infinity,
 ) {
   const unseen = pool.filter((entry) => !cards[entry.id]).slice(0, NEW_WINDOW);
+  minNew = Math.min(minNew, newLimit);
   const due = pool
     .filter((entry) => isDue(cards[entry.id], day))
     .sort((a, b) => cards[a.id].due.localeCompare(cards[b.id].due))
     .slice(0, size - Math.min(minNew, unseen.length));
-  const fresh = shuffled(unseen, random).slice(0, size - due.length);
+  const fresh = shuffled(unseen, random).slice(0, Math.min(size - due.length, newLimit));
   const round = [...due, ...fresh];
   if (round.length) return { words: shuffled(round, random), early: false };
   const waiting = pool
@@ -116,6 +143,23 @@ export function practiceStats(cards: Cards, day: string, known?: Set<string>): P
   };
 }
 
+// The cards first answered on a day, in every way of asking: what My practice has brought in.
+export const newToday = (all: ModeCards, day: string) =>
+  CARD_MODES.reduce(
+    (sum, mode) => sum + Object.values(all[mode]).filter((card) => card.first === day).length,
+    0,
+  );
+// What waits after a round, by word: learned so far, still due today, and due tomorrow.
+export function outlook(cards: Cards, day: string) {
+  const tomorrow = addDays(day, 1),
+    list = Object.values(cards);
+  return {
+    learned: list.filter(isLearned).length,
+    today: list.filter((card) => isDue(card, day)).length,
+    tomorrow: list.filter((card) => !card.done && card.due === tomorrow).length,
+  };
+}
+
 // Saved cards are read defensively: a malformed entry is dropped, never trusted.
 export function readCards(value: unknown): Cards {
   const cards: Cards = {};
@@ -137,6 +181,8 @@ export function readCards(value: unknown): Cards {
       misses: Math.max(0, raw.misses),
       ...(raw.again === true && { again: true }),
       ...(raw.done === true && { done: true }),
+      ...(typeof raw.first === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(raw.first) && { first: raw.first }),
     };
   }
   return cards;
@@ -210,8 +256,9 @@ export function mergeCards(all: ModeCards): Cards {
 }
 // A Mix round: one card per word, due cards first, then new ones from the next hundred. A
 // new word starts by its meaning; English → Dutch and de or het open once it has been seen
-// (or was practised that way before), and new words and these new ways take turns. Review takes only what is due, Mistakes only the
-// answers that went wrong.
+// once its meaning is known (two good answers, or Got it the first time) or was practised that
+// way before, and new words and these new ways take turns. Review takes only what is due,
+// Mistakes only the answers that went wrong. newLimit caps the new cards of the round.
 export function buildMixRound(
   pool: WordEntry[],
   all: ModeCards,
@@ -220,14 +267,16 @@ export function buildMixRound(
   size = ROUND_SIZE,
   random: () => number = Math.random,
   minNew = 0,
+  newLimit = Infinity,
 ) {
   const cardOf = (item: PracticeCard) => all[item.mode][item.entry.id];
   let items: PracticeCard[] = [];
   for (const entry of pool) {
-    const seen = !!all['nl-en'][entry.id];
+    const meaning = all['nl-en'][entry.id],
+      known = !!meaning && (!!meaning.done || meaning.step >= 2);
     items.push({ entry, mode: 'nl-en' });
-    if (seen || all['en-nl'][entry.id]) items.push({ entry, mode: 'en-nl' });
-    if (hasArticle(entry) && (seen || all['de-het'][entry.id]))
+    if (known || all['en-nl'][entry.id]) items.push({ entry, mode: 'en-nl' });
+    if (hasArticle(entry) && (known || all['de-het'][entry.id]))
       items.push({ entry, mode: 'de-het' });
   }
   if (key === 'review') items = items.filter((item) => isDue(cardOf(item), day));
@@ -257,9 +306,9 @@ export function buildMixRound(
   const unseenWords = new Set(fresh.map((item) => item.entry.id)).size;
   add(
     items.filter((item) => isDue(cardOf(item), day)).sort(byDue),
-    size - Math.min(minNew, unseenWords),
+    size - Math.min(minNew, unseenWords, newLimit),
   );
-  add(fresh);
+  add(fresh, Math.min(size, round.length + newLimit));
   if (round.length) return { words: shuffled(round, random), early: false };
   add(items.filter((item) => cardOf(item) && !cardOf(item).done).sort(byDue));
   return { words: shuffled(round, random), early: true };
@@ -302,8 +351,11 @@ export function practicePool(
   }
   if (key === 'a1') return byRank(entries.filter((entry) => entry.level === 'A1'));
   if (key === 'a2') return byRank(entries.filter((entry) => entry.level === 'A2'));
-  if (key === 'b1')
-    return byRank(entries.filter((entry) => !entry.level && entry.rank && entry.rank <= TOP_SIZE));
+  // B1: the common words first by frequency, then the further B1 words in their list's order.
+  if (key === 'b1') {
+    const b1 = entries.filter((entry) => entry.level === 'B1');
+    return [...byRank(b1.filter((entry) => entry.rank)), ...b1.filter((entry) => !entry.rank)];
+  }
   const group = groupBySlug(key);
   return group && group.slug !== MY_LIST ? groupEntries(group, entries) : null;
 }

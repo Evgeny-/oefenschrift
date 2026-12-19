@@ -104,8 +104,8 @@ export default function WordProgress() {
                 <span>
                   <span className="word-bar-key word-bar-learned" aria-hidden="true" />
                   {t(
-                    'geleerd: drie keer na elkaar goed, op verschillende dagen',
-                    'learned: right three times in a row, on different days',
+                    'geleerd: zo vaak goed dat het woord pas na een maand terugkomt',
+                    'learned: right often enough that the word next comes back after a month',
                   )}
                 </span>
                 <span>

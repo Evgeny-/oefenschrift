@@ -516,7 +516,8 @@ export default function App({
         </aside>
         <div className="workspace">
           {backPart ? (
-            <div className="toolbar">
+            // A round has its own Stop beside the title, so phones leave this line out.
+            <div className="toolbar" data-round={practiceRound || undefined}>
               <AppLink
                 className="back"
                 to={practiceRound ? 'words/practice' : backPart}

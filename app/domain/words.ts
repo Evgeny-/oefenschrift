@@ -37,8 +37,9 @@ export interface WordEntry {
   note?: string;
   themes?: string[];
   tags?: string[];
-  // In the site's own A1 or A2 word list (added by the server, not stored in content/words).
-  level?: 'A1' | 'A2';
+  // The level, from config/word-levels.json (added by the server, not stored in
+  // content/words).
+  level?: 'A1' | 'A2' | 'B1';
 }
 type Pair = [nl: string, en: string];
 export interface WordGroup {

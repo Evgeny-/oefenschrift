@@ -6,7 +6,7 @@ import AppLink from '../AppLink';
 import { KeyHint, NavIcon } from '../Controls';
 import { useEnterAction } from '../keys';
 import { Tile } from './Tiles';
-import type { StartPanel } from '../../domain/start';
+import type { StartPanel, StartView } from '../../domain/start';
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 // One bar per text, clip or task of the set: done, the current one filled as far as its
@@ -105,7 +105,7 @@ export function ContinuePanel({ panel }: { panel: StartPanel | null }) {
 }
 // Words for today: what is due in the flashcards, and one key into My practice. The counts
 // come with the start view, so the server already shows them.
-export function WordsToday({ words }: { words: { due: number; practised: number } | null }) {
+export function WordsToday({ words }: { words: StartView['words'] }) {
   const { t, state } = useStudyContext(),
     level = state.settings.level;
   return (
@@ -128,15 +128,20 @@ export function WordsToday({ words }: { words: { due: number; practised: number 
           </span>
         ) : (
           <span>
-            {words && words.practised > 0
+            {words?.doneToday
               ? t(
-                  'Niets te herhalen vandaag. Leer een paar nieuwe woorden.',
-                  'Nothing to review today. Learn a few new words.',
+                  'Klaar voor vandaag. Morgen komen er weer woorden.',
+                  'All done for today. More words tomorrow.',
                 )
-              : t(
-                  `Elke dag een paar kaartjes met de meest gebruikte woorden van ${level === 'A1' ? 'A1' : level}.`,
-                  `A few cards a day with the most common ${level} words.`,
-                )}
+              : words && words.practised > 0
+                ? t(
+                    'Niets te herhalen vandaag. Leer een paar nieuwe woorden.',
+                    'Nothing to review today. Learn a few new words.',
+                  )
+                : t(
+                    `Elke dag een paar kaartjes met de meest gebruikte woorden van ${level === 'A1' ? 'A1' : level}.`,
+                    `A few cards a day with the most common ${level} words.`,
+                  )}
           </span>
         )}
         <Tile kind="practice" className="today-tile" />

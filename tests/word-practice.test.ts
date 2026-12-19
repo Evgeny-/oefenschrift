@@ -7,6 +7,8 @@ import {
   isDue,
   mergeCards,
   modeEntries,
+  newToday,
+  outlook,
   practiceMode,
   practicePool,
   practiceSearch,
@@ -40,7 +42,14 @@ test('days are local calendar days and cross months and years', () => {
 
 test('again comes back tomorrow, got it spaces out, too easy stops', () => {
   const missed = rate(undefined, 'again', day);
-  assert.deepEqual(missed, { step: 0, due: '2026-11-23', seen: 1, misses: 1, again: true });
+  assert.deepEqual(missed, {
+    step: 0,
+    due: '2026-11-23',
+    seen: 1,
+    misses: 1,
+    again: true,
+    first: day,
+  });
   const first = rate(missed, 'good', '2026-11-23');
   assert.equal(first.step, 1);
   assert.equal(first.due, '2026-11-24');
@@ -51,14 +60,14 @@ test('again comes back tomorrow, got it spaces out, too easy stops', () => {
     card = rate(card, 'good', card.due);
     dues.push(card.due);
   }
-  // 3, 7, 14, 30, 60 and then 60 days again.
+  // 3, 7, 14, 30, 60 and then 120 days.
   assert.deepEqual(dues, [
     '2026-11-27',
     '2026-12-04',
     '2026-12-18',
     '2027-01-17',
     '2027-03-18',
-    '2027-05-17',
+    '2027-07-16',
   ]);
   const easy = rate(first, 'easy', day);
   assert.equal(easy.done, true);
@@ -113,7 +122,7 @@ test('pools: review, mistakes, my list, levels and lists', () => {
   const entries = [
     word('huis', 5, { level: 'A1' }),
     word('gemeente', 300, { level: 'A2' }),
-    word('omdat', 200, { pos: 'conj' }),
+    word('omdat', 200, { pos: 'conj', level: 'B1' }),
     word('zeldzaam', 4000),
   ];
   const cards: Cards = {
@@ -127,7 +136,7 @@ test('pools: review, mistakes, my list, levels and lists', () => {
   assert.deepEqual(ids('my-list', ['zeldzaam', 'huis']), ['zeldzaam', 'huis']);
   assert.deepEqual(ids('a1'), ['huis']);
   assert.deepEqual(ids('a2'), ['gemeente']);
-  assert.deepEqual(ids('b1'), ['omdat'], 'B1 is the most common words outside both lists');
+  assert.deepEqual(ids('b1'), ['omdat'], 'B1 is the words graded B1');
   assert.deepEqual(ids('conjunctions'), ['omdat']);
   assert.equal(practicePool('nonsense', entries, cards, [], day), null);
   const stats = practiceStats(cards, day);
@@ -147,7 +156,7 @@ test('saved cards are read defensively', () => {
   assert.deepEqual(Object.keys(cards), ['good', 'huge']);
   assert.equal(cards.good.again, undefined);
   assert.equal(cards.good.done, true);
-  assert.equal(cards.huge.step, 6);
+  assert.equal(cards.huge.step, 7);
   assert.deepEqual(readCards('nonsense'), {});
 });
 
@@ -229,15 +238,28 @@ test('mix sees a word through all its cards, learned by its meaning', () => {
 test('a mix round asks each word once, new words by their meaning first', () => {
   const tafel = word('tafel', 1, { article: 'de', en: 'table' }),
     huis = word('huis', 2, { article: 'het', en: 'house' }),
-    lopen = word('lopen', 3, { pos: 'verb', en: 'to walk' }),
-    later = { step: 1, due: '2999-01-01', seen: 1, misses: 0 };
+    lopen = word('lopen', 3, { pos: 'verb', en: 'to walk' });
   const none = { 'nl-en': {}, 'en-nl': {}, 'de-het': {} };
   const fresh = buildMixRound([tafel, huis, lopen], none, 'a1', day, 20, inOrder);
   assert.deepEqual(
     fresh.words.map((card) => `${card.mode}:${card.entry.id}`),
     ['nl-en:tafel', 'nl-en:huis', 'nl-en:lopen'],
   );
-  // Seen words open English → Dutch and de or het; one card per word.
+  // A meaning answered right once does not open the other ways yet.
+  const once = { step: 1, due: '2999-01-01', seen: 1, misses: 0 };
+  assert.deepEqual(
+    buildMixRound(
+      [tafel],
+      { 'nl-en': { tafel: once }, 'en-nl': {}, 'de-het': {} },
+      'a1',
+      day,
+      20,
+      inOrder,
+    ).words.map((card) => `${card.mode}:${card.entry.id}`),
+    ['nl-en:tafel'],
+  );
+  // Known words (two good answers) open English → Dutch and de or het; one card per word.
+  const later = { step: 2, due: '2999-01-01', seen: 2, misses: 0 };
   const seen = buildMixRound(
     [tafel, huis, lopen],
     {
@@ -258,7 +280,7 @@ test('a mix round asks each word once, new words by their meaning first', () => 
   const wrong = { step: 0, due: '2999-01-01', seen: 1, misses: 1, again: true };
   const mistakes = buildMixRound(
     [tafel, huis],
-    { 'nl-en': { tafel: later }, 'en-nl': {}, 'de-het': { huis: wrong } },
+    { 'nl-en': { tafel: once }, 'en-nl': {}, 'de-het': { huis: wrong } },
     'mistakes',
     day,
     20,
@@ -274,7 +296,7 @@ test('my practice takes what is due from any list, then new words of the level',
   const entries = [
     word('huis', 5, { level: 'A1' }),
     word('gemeente', 300, { level: 'A2' }),
-    word('omdat', 200, { pos: 'conj' }),
+    word('omdat', 200, { pos: 'conj', level: 'B1' }),
     word('afspraak', 150, { level: 'A2' }),
     word('zeldzaam', 4000),
   ];
@@ -307,4 +329,61 @@ test('my practice keeps places for new words however much is due', () => {
   // Thirty seen words could fill every new place with English → Dutch cards; new words still
   // get their turn.
   assert.equal(mixed.words.filter((card) => !cards[card.entry.id]).length, 5);
+});
+
+test('a word known the first time skips a day; de or het starts at the first step', () => {
+  const known = rate(undefined, 'good', day, 2);
+  assert.deepEqual(known, { step: 2, due: '2026-11-25', seen: 1, misses: 0, first: day });
+  assert.equal(rate(undefined, 'good', day).due, '2026-11-23');
+  // The day a card came in stays with it, and old cards without one stay without.
+  assert.equal(rate(known, 'good', '2026-11-25').first, day);
+  assert.equal(rate({ step: 1, due: day, seen: 1, misses: 0 }, 'good', day).first, undefined);
+  assert.equal(readCards({ a: { ...known, first: 'nope' } }).a.first, undefined);
+  assert.equal(readCards({ a: known }).a.first, day);
+});
+
+test('my practice brings in a limited number of new cards a day', () => {
+  const pool = Array.from({ length: 30 }, (_, i) => word(`w${i}`, i + 1));
+  const due = { step: 2, due: day, seen: 2, misses: 0 },
+    none = { 'nl-en': {}, 'en-nl': {}, 'de-het': {} };
+  assert.equal(buildMixRound(pool, none, 'my-practice', day, 20, inOrder, 5, 3).words.length, 3);
+  assert.equal(buildMixRound(pool, none, 'my-practice', day, 20, inOrder, 5, 0).words.length, 0);
+  // What is due still comes in full; the minimum of new places shrinks to the limit.
+  const all = { 'nl-en': { w0: due, w1: due }, 'en-nl': {}, 'de-het': {} };
+  const round = buildMixRound(pool, all, 'my-practice', day, 20, inOrder, 5, 1);
+  assert.equal(round.words.filter((card) => all['nl-en'][card.entry.id]).length, 2);
+  assert.equal(round.words.length, 3);
+  assert.equal(buildRound(pool, {}, day, 20, inOrder, 5, 4).words.length, 4);
+  // The cards first answered today count, in every way of asking.
+  const today = { step: 1, due: '2026-11-23', seen: 1, misses: 0, first: day },
+    older = { step: 1, due: '2026-11-23', seen: 1, misses: 0, first: '2026-11-01' };
+  assert.equal(
+    newToday({ 'nl-en': { a: today, b: older }, 'en-nl': { a: today }, 'de-het': {} }, day),
+    2,
+  );
+});
+
+test('the outlook counts learned words, what is left today and what comes tomorrow', () => {
+  const cards: Cards = {
+    a: { step: 5, due: '2026-12-20', seen: 4, misses: 0 },
+    b: { step: 4, due: day, seen: 3, misses: 0 },
+    c: { step: 1, due: '2026-11-23', seen: 1, misses: 0 },
+    d: { step: 6, due: '2026-11-23', seen: 1, misses: 0, done: true },
+  };
+  assert.deepEqual(outlook(cards, day), { learned: 2, today: 1, tomorrow: 1 });
+});
+
+test('the B1 pool takes its common words by frequency, then the further B1 words in order', () => {
+  const entries = [
+    word('zeldzaam', 4000),
+    word('vaak', 100, { level: 'B1' }),
+    { ...word('sfeer', 0), rank: undefined, level: 'B1' as const },
+    word('omdat', 200, { level: 'B1' }),
+    { ...word('gedrag', 0), rank: undefined, level: 'B1' as const },
+    word('huis', 5, { level: 'A1' }),
+  ];
+  assert.deepEqual(
+    practicePool('b1', entries, {}, [], day)?.map((e) => e.id),
+    ['vaak', 'omdat', 'sfeer', 'gedrag'],
+  );
 });

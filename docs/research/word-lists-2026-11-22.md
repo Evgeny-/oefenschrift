@@ -78,3 +78,20 @@ Edit the entry in its `content/words/words-NN.json` file and keep its id. A new 
 - A ranked homograph shares the rank of its spelling except where the second sense is clearly rare (only `haar-noun` so far).
 - Theme membership is an editorial judgement and deliberately strict, so the themes are shorter than the noun list.
 - My list lives in one browser; clearing site data or moving device loses it.
+
+## B1 addition, 19 December 2026
+
+The B1 pool had only 184 words (the first thousand by frequency, minus the A1 and A2 lists). Evgeny supplied a B1 course book for adults; its chapter word lists mark the words from the 5,000 most frequent Dutch words in orange, bold when learners must use them actively. The colours were read from the PDF (`pdftohtml -xml`) on the editor's machine; the book and everything extracted from it stay in `reference-private/` and are not in the repository.
+
+1. **Candidates.** 1,839 orange terms; a Sonnet sub-agent normalised them to lemmas, dropped noise, names, narrow academic words and everything already in the dictionary (420), and kept 349 words (88 active, 261 receptive) plus 51 fixed combinations (not added yet). Only the Dutch headwords were taken; no translation, example or note comes from the book.
+2. **Authoring.** Three Sonnet authors, one per chunk, followed `docs/briefs/words-author.md` with B1 examples (at most 12 words, one subordinate clause allowed).
+3. **Review.** Three separate Sonnet reviewers followed `docs/briefs/words-review.md`: 349 checked, 43 entries corrected (grammar 9, such as ingaan's auxiliary and terechtgekund; examples 12; meanings 5; notes 12; loose themes 12), none dropped.
+4. **Integration.** `content/words/words-14.json` … `words-16.json`, no rank; `config/b1-words.json` lists the ids in the order practice brings them in (active and everyday first). The server marks them B1 unless the A1 or A2 list already claims the word (16 of them), and the B1 practice pool takes them after the ranked B1 words. Plural-only nouns follow the existing convention (`plural` equals the word, as kleren).
+
+As before, this is AI editorial review, not validated CEFR difficulty.
+
+## Levels from NT2Lex, and more B1 words, 19 December 2026
+
+The levels came from the A1 and A2 word lists of the exercises, which are allow-lists for authors, not a full vocabulary of the level: common words they never needed (land, wereld, slaap) fell into B1. `scripts/word-levels.ts` now grades every entry into `config/word-levels.json`, which the server reads. It starts from the site's own level and lets NT2Lex (Tack, François, Desmet & Fairon 2018, CC BY-NC-SA 4.0; word frequencies in NT2 textbooks and readers per CEFR level) only lower it: a word counts at the first level where it occurs at least three times in more than one text. NT2Lex never raises a level, because its mostly Belgian textbooks miss daily life in the Netherlands (pinpas, kinderopvang and wachtwoord come out B2). Entries without a level of their own take NT2Lex's when it is A1 to B1. The TSV stays in `reference-private/nt2lex/`; the word pages credit it.
+
+Then 527 lemmas NT2Lex first finds at B1 and the dictionary lacked went to a Sonnet selector, which kept 377 (dropping Belgian usage, dated and narrow words, violence and swearing, name adjectives); three Sonnet authors wrote them and three separate Sonnet reviewers made 36 fixes and dropped one (dollar). They are `content/words/words-17.json` … `words-19.json`, appended to `config/b1-words.json`. Result: A1 805, A2 1,133, B1 694, without a level 28, of 2,660 entries. Still AI editorial review, not validated CEFR difficulty.

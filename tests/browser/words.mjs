@@ -311,8 +311,8 @@ try {
   await click('.practice-rating .primary');
   await wait(`document.querySelector('.practice-word')?.textContent==='kunnen'`);
   await check(
-    `${saved}.cards.hebben.step===1&&!${saved}.cards.hebben.again`,
-    'Got it spaces the word out',
+    `${saved}.cards.hebben.step===2&&!${saved}.cards.hebben.again&&${saved}.cards.hebben.first===${saved}.cards.zijn.first`,
+    'Got it on a new word spaces it out from the second step, three days',
   );
   await wait(`window.__events.filter((e)=>e.kind==='word').length===2`);
   await check(
@@ -332,8 +332,8 @@ try {
   await click('.words-card[href="/words/practice?list=my-practice"]');
   await wait(`document.querySelector('.practice-show')`);
   await check(
-    `document.querySelector('main h1').textContent==='Woorden oefenen'&&document.querySelector('.practice-mode-name').textContent==='Mix · Nederlands → Engels'&&document.querySelector('.practice-progress').textContent==='1 / 20'`,
-    'My practice starts a mixed round of twenty at once',
+    `document.querySelector('main h1').textContent==='Woorden oefenen'&&document.querySelector('.practice-mode-name').textContent==='Mix · Nederlands → Engels'&&document.querySelector('.practice-progress').textContent==='1 / 8'`,
+    'My practice starts a mixed round at once, with the 10 new cards of a day less the 2 answered',
   );
   // The sidebar starts the same round in one click from anywhere.
   await navigate('/reading');
@@ -393,6 +393,21 @@ try {
     `document.querySelector('.practice-progress').textContent==='Nog een keer · 1 / 2'&&${saved}.reverse.dokter.again===true&&!${saved}.cards.dokter`,
     'Missed words come back counted on their own, in the English → Dutch cards only',
   );
+  await press(' ');
+  await wait(`document.querySelector('.practice-next')`);
+  await check(
+    `!document.querySelector('.practice-rating')&&document.querySelector('.practice-next button').textContent.startsWith('Verder')&&document.activeElement===document.querySelector('.practice-next button')`,
+    'Once more turns the word again with one Continue button: its answer is already saved',
+  );
+  await press('\uE007');
+  await wait(`document.querySelector('.practice-progress')?.textContent==='Nog een keer · 2 / 2'`);
+  await check(`${saved}.reverse.dokter.again===true`, 'Continue leaves the saved answer alone');
+  await click('.practice-undo');
+  await wait(`document.querySelector('.practice-progress')?.textContent==='Nog een keer · 1 / 2'`);
+  await check(
+    `document.querySelector('.practice-word').textContent==='doctor'&&document.querySelector('.practice-show')`,
+    'Undo steps back to the card before, turned to its front',
+  );
   await navigate('/words/practice?list=my-list&mode=de-het');
   await wait(`document.querySelector('.practice-article')`);
   await check(
@@ -406,7 +421,7 @@ try {
   await wait(`document.querySelector('.practice-word')?.textContent==='${otherNoun}'`);
   await check(
     `document.querySelector('.practice-last').textContent.includes('${nounArticle[firstNoun]} ${firstNoun}')&&${saved}.articles.${firstNoun}.step===1`,
-    'A right article goes straight on and says so above the next card',
+    'A right article goes straight on and says so beside the progress',
   );
   await press(nounArticle[otherNoun] === 'de' ? 'h' : 'd');
   await wait(`document.querySelector('.practice-article-verdict')`);
@@ -429,7 +444,7 @@ try {
 
   // Mix, the default, asks each word once, in a way that is due or new: a word seen by its
   // meaning opens English → Dutch and de or het, and each answer goes to its own mode.
-  const later = `{step:1,due:'2999-01-01',seen:1,misses:0}`;
+  const later = `{step:2,due:'2999-01-01',seen:2,misses:0}`;
   await evaluate(
     `(()=>{const p=${saved};p.marked=['dokter','huis'];p.cards={dokter:${later},huis:${later}};p.reverse={huis:${later}};p.articles={};localStorage.setItem('oefenschrift.words.v1',JSON.stringify(p));return true})()`,
   );
@@ -448,14 +463,14 @@ try {
   await press('2');
   await wait(`document.querySelector('.practice-article .practice-word')?.textContent==='huis'`);
   await check(
-    `document.querySelector('.practice-mode-name').textContent==='Mix · De of het'&&${saved}.reverse.dokter.step===1&&${saved}.cards.dokter.step===1`,
+    `document.querySelector('.practice-mode-name').textContent==='Mix · De of het'&&${saved}.reverse.dokter.step===2&&${saved}.cards.dokter.step===2`,
     'Mix asks a seen noun de or het, and keeps the English → Dutch answer apart',
   );
   await press('h');
   await wait(`document.querySelector('.practice-done')`);
   await check(
-    `${saved}.articles.huis.step===1&&document.querySelector('.practice-done').textContent.includes('2 keer goed')`,
-    'The mixed round ends with both answers kept',
+    `${saved}.articles.huis.step===1&&document.querySelector('.practice-done').textContent.includes('2 keer goed')&&[...document.querySelectorAll('.practice-outlook dt')].map((dt)=>dt.textContent).join()==='geleerd,nog vandaag,morgen'`,
+    'The mixed round ends with both answers kept and the figures of all words',
   );
 
   // Search across lists, with the dictionary failing once and loading on retry.
@@ -504,6 +519,17 @@ try {
       );
       if (width === 390) await shot(`phone-${path.split('/').pop()}`);
     }
+    // A round on a phone: no toolbar line above the short title, and the turned card with its
+    // answers fits a small screen.
+    await navigate('/words/practice?list=irregular-verbs');
+    await wait(`document.querySelector('.practice-show')`);
+    await click('.practice-card');
+    await wait(`document.querySelector('.practice-rating')`);
+    await check(
+      `getComputedStyle(document.querySelector('.toolbar')).display==='none'&&document.querySelector('.practice-rating').getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth`,
+      `A word round at ${width}px drops the toolbar and fits the card and its answers`,
+    );
+    if (width === 390) await shot('phone-round');
   }
   console.log('Word lists Firefox journey passed; screenshots in tmp/words-preview/.');
 } finally {

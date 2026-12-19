@@ -12,24 +12,33 @@ export type PresentForm = [pronoun: string, form: string];
 
 // Separable prefixes, longest first so "open" wins over "op" and "binnen" over "in".
 const SEPARABLE = [
+  'terecht',
+  'plaats',
   'achter',
   'kennis',
   'binnen',
   'schoon',
   'samen',
   'terug',
+  'tegen',
   'thuis',
   'klaar',
   'kwijt',
   'dicht',
   'langs',
   'door',
+  'deel',
+  'rond',
+  'vast',
+  'stil',
+  'vrij',
   'open',
   'over',
   'voor',
   'neer',
   'aan',
   'mee',
+  'vol',
   'uit',
   'weg',
   'bij',
@@ -59,6 +68,8 @@ const IRREGULAR: Record<string, [string, string, string]> = {
   zien: ['zie', 'ziet', 'ziet'],
   // A French loan that keeps its final e: ik douche, hij douchet.
   douchen: ['douche', 'douchet', 'douchet'],
+  // The diaeresis keeps its place in the doubled vowel: ik creëer.
+  creëren: ['creëer', 'creëert', 'creëert'],
 };
 // Verbs in -eren, -elen and -enen whose last syllable is stressed and so has a long vowel
 // (studeren: studeer), against luisteren: luister. Mostly loans; a new verb of this shape
