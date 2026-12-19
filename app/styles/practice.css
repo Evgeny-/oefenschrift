@@ -470,10 +470,26 @@
   .practice-mode-name {
     margin-top: 0;
   }
+  /* The card takes the height the screen has left once the rating buttons below it are
+     counted (23rem: the site header, the title, the progress row and the buttons), so a round
+     fills the phone and Show sits low, where the thumb is and the buttons will come. */
   .practice-card {
     gap: 1rem;
-    min-height: 16rem;
+    min-height: clamp(16rem, 100svh - 23rem, 32rem);
     padding: 1.75rem 1rem 1.25rem;
+  }
+  .practice-card:not([data-shown]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .practice-card:not([data-shown]) .practice-word,
+  .practice-show,
+  .practice-article-choices {
+    margin-top: auto;
+  }
+  .practice-article-choices {
+    align-self: stretch;
   }
   .practice-answer {
     gap: 0.875rem;
